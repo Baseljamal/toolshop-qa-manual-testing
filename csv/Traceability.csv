@@ -1,0 +1,109 @@
+﻿Epic,Story,AC,Test case,Test case title,Test type,Priority,Status,Bugs
+Authentication,TQ-5,AC1,TQ-16,AC1 – Verify all required fields are displayed (Country is a dropdown),Functional,High,Failed,TQ-45
+Authentication,TQ-5,AC1,TQ-17,AC1 – Verify required fields cannot be left empty,Validation,High,Passed,
+Authentication,TQ-5,AC1,TQ-18,AC1 – Verify Date of birth accepts YYYY-MM-DD and rejects other formats,Validation,Medium,Passed,
+Authentication,TQ-5,AC1,TQ-19,AC1 – Verify Postal code and Phone accept digits only,Validation,Medium,Failed,TQ-46
+Authentication,TQ-5,AC1,TQ-20,AC1 – Verify Email rejects invalid formats,Validation,High,Passed,
+Authentication,TQ-5,AC1,TQ-21,"AC1 – Verify Email length boundary (256 accepted, 257 rejected)",Boundary,Low,Failed,TQ-47
+Authentication,TQ-5,AC2,TQ-22,AC2 – Verify the four password requirements are displayed on focus,Functional,High,Failed,TQ-48
+Authentication,TQ-5,AC2,TQ-23,AC2 – Verify the password length rule matches the documentation,Boundary,High,Failed,"TQ-49, TQ-50"
+Authentication,TQ-5,AC3,TQ-24,AC3 – Verify the rules update in real time while typing and deleting,Functional,High,Blocked,TQ-48
+Authentication,TQ-5,AC4,TQ-25,AC4 – Verify the strength indicator for each level,Functional,High,Failed,TQ-51
+Authentication,TQ-5,AC5,TQ-26,AC5 – Verify the duplicate email error and that no new account is created,Negative,High,Failed,TQ-52
+Authentication,TQ-5,AC6,TQ-27,AC6 – Verify successful registration with valid data and redirect to login,Functional,High,Passed,
+Authentication,TQ-5,AC6,TQ-28,AC6 – Verify the confirmation email is received,Functional,High,Blocked,
+Authentication,TQ-5,Observed (not in the ACs),TQ-29,Observed – Verify a weak password is rejected and the new account can log in,Observed,High,Passed,
+Authentication,TQ-6,AC1,TQ-30,AC1 – Verify the login form displays the email and password fields,Functional,High,Passed,
+Authentication,TQ-6,AC2,TQ-31,AC2 – Verify a customer logs in and is redirected to the account page,Functional,High,Passed,
+Authentication,TQ-6,AC2,TQ-32,AC2 – Verify an admin logs in and is redirected to the admin dashboard,Functional,High,Passed,
+Authentication,TQ-6,AC3,TQ-33,AC3 – Verify login fails with a wrong password,Negative,High,Passed,
+Authentication,TQ-6,AC3,TQ-34,AC3 – Verify login fails with an unregistered email,Negative,High,Passed,
+Authentication,TQ-6,AC3,TQ-35,AC3 – Verify login is blocked when fields are empty or the email is badly formatted,Validation,Medium,Passed,
+Authentication,TQ-6,AC4,TQ-36,AC4 – Verify the account locks after 3 consecutive failed attempts (message and HTTP 423),Boundary,High,Failed,TQ-53
+Authentication,TQ-6,AC4,TQ-37,AC4 – Verify a locked account is still blocked when the correct password is entered,Negative,Medium,Blocked,TQ-53
+Authentication,TQ-6,AC5,TQ-38,AC5 – Verify the admin account is never locked after repeated failed attempts,Negative,Medium,Blocked,TQ-53
+Authentication,TQ-6,AC6,TQ-39,AC6 – Verify a disabled account cannot log in,Negative,High,Blocked,TQ-54
+Authentication,TQ-7,AC1,TQ-40,AC1 – Verify the forgot password form is displayed from the login page,Functional,High,Passed,
+Authentication,TQ-7,AC2,TQ-41,AC2 – Verify the email field rejects invalid formats,Validation,Medium,Failed,TQ-55
+Authentication,TQ-7,AC3,TQ-42,AC3 – Verify a reset for a registered email shows a confirmation and sends the new password,Functional,High,Blocked,
+Authentication,TQ-7,AC3,TQ-43,AC3 – Verify the new password works and the old password no longer does,Observed,High,Blocked,
+Authentication,TQ-7,AC4,TQ-44,AC4 – Verify an error is displayed for an unregistered email,Negative,High,Failed,TQ-55
+Product Catalog,TQ-8,AC1,TQ-56,"AC1 – Verify the product grid shows an image, name and price on each card",Functional,High,Passed,
+Product Catalog,TQ-8,AC2,TQ-57,AC2 – Verify clicking a product card opens its detail page,Functional,High,Passed,
+Product Catalog,TQ-8,AC3,TQ-58,AC3 – Verify pagination controls are displayed and change the grid,Functional,High,Passed,
+Product Catalog,TQ-8,AC4,TQ-59,AC4 – Verify a valid search shows only matching products,Functional,High,Passed,
+Product Catalog,TQ-8,AC4,TQ-60,AC4 – Verify a search resets the active filters,Functional,Medium,Passed,
+Product Catalog,TQ-8,AC4,TQ-61,AC4 – Verify the search accepts the minimum and maximum query lengths,Boundary,Medium,Passed,
+Product Catalog,TQ-8,AC5,TQ-62,AC5 – Verify the category filter shows only products from the selected categories,Functional,High,Passed,
+Product Catalog,TQ-8,AC6,TQ-63,AC6 – Verify checking a parent category checks its children and unchecking all children unchecks the parent,Functional,Medium,Failed,TQ-86
+Product Catalog,TQ-8,AC7,TQ-64,AC7 – Verify the brand filter shows only products from the selected brands,Functional,High,Passed,
+Product Catalog,TQ-8,AC8,TQ-65,AC8 – Verify combined category and brand filters show only products matching both,Functional,High,Passed,
+Product Catalog,TQ-8,AC9,TQ-66,AC9 – Verify sorting by name,Functional,High,Failed,TQ-87
+Product Catalog,TQ-8,AC9,TQ-67,AC9 – Verify sorting by price,Functional,High,Failed,TQ-87
+Product Catalog,TQ-8,AC10,TQ-68,AC10 – Verify the price range slider is displayed with the default range,Functional,Medium,Passed,
+Product Catalog,TQ-8,AC11,TQ-69,AC11 – Verify adjusting the price range shows only products within it,Boundary,High,Failed,TQ-88
+Product Catalog,TQ-8,AC12,TQ-70,AC12 – Verify a discounted product shows the original and the discounted price,Functional,Medium,Blocked,
+Product Catalog,TQ-8,AC13,TQ-71,AC13 – Verify an out of stock product shows the Out of stock label,Functional,Medium,Passed,
+Product Catalog,TQ-9,AC1,TQ-72,AC1 – Verify the product detail page shows the product information,Functional,High,Passed,
+Product Catalog,TQ-9,AC2,TQ-73,"AC2 – Verify a discounted product shows the original price, the discounted price and a discount badge",Functional,Medium,Blocked,
+Product Catalog,TQ-9,AC3,TQ-74,AC3 – Verify the quantity selector is displayed with a default quantity of 1,Functional,High,Passed,
+Product Catalog,TQ-9,"AC4, AC5, AC6",TQ-75,"AC4, AC5, AC6 – Verify the plus and minus buttons change the quantity and the minimum is 1",Boundary,High,Failed,TQ-89
+Product Catalog,TQ-9,AC7,TQ-76,AC7 – Verify a quantity typed into the input is accepted,Functional,Medium,Failed,TQ-90
+Product Catalog,TQ-9,AC7,TQ-77,"AC7 – Verify typed quantities are limited between 1 and 999,999,999",Boundary,High,Failed,TQ-90
+Product Catalog,TQ-9,AC8,TQ-78,AC8 – Verify adding a product to the cart with a selected quantity,Functional,High,Failed,TQ-91
+Product Catalog,TQ-9,AC9,TQ-79,AC9 – Verify an out of stock product cannot be added to the cart,Negative,High,Passed,
+Product Catalog,TQ-9,AC10,TQ-80,AC10 – Verify a rental product shows a duration slider instead of the plus and minus buttons,Functional,Medium,Passed,
+Product Catalog,TQ-9,AC10,TQ-81,AC10 – Verify the rental total price equals the hourly rate multiplied by the duration,Boundary,High,Passed,
+Product Catalog,TQ-9,AC11,TQ-82,AC11 – Verify a logged-in user can add a product to favorites,Functional,High,Failed,TQ-92
+Product Catalog,TQ-9,AC12,TQ-83,AC12 – Verify adding the same product to favorites twice shows a message,Negative,Medium,Passed,
+Product Catalog,TQ-9,AC13,TQ-84,AC13 – Verify a logged-out user cannot add a product to favorites,Negative,High,Passed,
+Product Catalog,TQ-9,AC14,TQ-85,AC14 – Verify related products are shown on the detail page,Functional,Low,Passed,
+Cart & Checkout,TQ-10,AC1,TQ-93,AC1 – Verify the cart table displays the required columns,Functional,High,Failed,TQ-108
+Cart & Checkout,TQ-10,AC1,TQ-94,AC1 – Verify the cart shows the details of the added product,Functional,High,Failed,TQ-109
+Cart & Checkout,TQ-10,AC2,TQ-95,AC2 – Verify changing a quantity recalculates the totals and shows a message,Functional,High,Failed,TQ-109
+Cart & Checkout,TQ-10,AC3,TQ-96,AC3 – Verify deleting an item removes it and recalculates the cart total,Functional,High,Failed,TQ-110
+Cart & Checkout,TQ-10,AC4,TQ-97,AC4 – Verify an empty cart shows the empty cart message,Functional,Medium,Blocked,TQ-110
+Cart & Checkout,TQ-10,AC5,TQ-98,AC5 – Verify clicking Proceed advances to the next checkout step,Functional,High,Passed,
+Cart & Checkout,TQ-10,AC6,TQ-99,AC6 – Verify a discounted item shows a discount badge with both prices,Functional,Medium,Blocked,
+Cart & Checkout,TQ-10,AC7,TQ-100,AC7 – Verify the 15% combined discount is applied for rental and non-rental items,Functional,High,Failed,TQ-111
+Cart & Checkout,TQ-10,AC8,TQ-101,AC8 – Verify the combined discount is removed when all rental items are removed,Functional,High,Blocked,
+Cart & Checkout,TQ-10,AC8,TQ-102,AC8 – Verify the combined discount is removed when all non-rental items are removed,Functional,Medium,Blocked,
+Cart & Checkout,TQ-11,AC1,TQ-103,AC1 – Verify a guest sees the login step after proceeding from the cart,Functional,High,Passed,
+Cart & Checkout,TQ-11,AC2,TQ-104,AC2 – Verify the checkout login form displays the required fields,Functional,Medium,Passed,
+Cart & Checkout,TQ-11,AC3,,No test case (not in with-bugs: two-factor authentication),,,Not covered,
+Cart & Checkout,TQ-11,AC4,TQ-105,AC4 – Verify a successful login during checkout leads to the billing address step,Functional,High,Passed,
+Cart & Checkout,TQ-11,AC5,TQ-107,AC5 – Verify an already logged-in user sees the signed-in message and can proceed,Functional,High,Passed,
+Cart & Checkout,TQ-11,Observed (not in the ACs),TQ-106,Observed – Verify a failed login during checkout does not authenticate the user,Negative,Medium,Passed,
+Cart & Checkout,TQ-12,AC1,TQ-112,AC1 – Verify the billing address form displays the required fields,Functional,High,Failed,TQ-130
+Cart & Checkout,TQ-12,AC1,TQ-113,AC1 – Verify the maximum lengths of the billing address fields,Boundary,Medium,Failed,TQ-131
+Cart & Checkout,TQ-12,AC2,TQ-114,AC2 – Verify an empty required field is highlighted and Proceed is disabled,Validation,High,Passed,TQ-132
+Cart & Checkout,TQ-12,AC3,TQ-115,AC3 – Verify clicking Proceed with all fields filled advances to the payment step,Functional,High,Passed,
+Cart & Checkout,TQ-12,AC4,TQ-116,AC4 – Verify the address fields are pre-filled for a logged-in user,Functional,High,Failed,TQ-133
+Cart & Checkout,TQ-12,Observed (not in the ACs),TQ-117,Observed – Verify clearing a pre-filled field disables Proceed,Validation,Low,Passed,
+Cart & Checkout,TQ-13,AC1,TQ-118,AC1 – Verify the payment method dropdown lists all options,Functional,High,Passed,
+Cart & Checkout,TQ-13,AC2,TQ-119,AC2 – Verify the Bank Transfer fields are displayed,Functional,High,Failed,TQ-134
+Cart & Checkout,TQ-13,AC2,TQ-120,AC2 – Verify the Bank Transfer field validation,Validation,Medium,Failed,"TQ-134, TQ-135"
+Cart & Checkout,TQ-13,AC3,TQ-121,AC3 – Verify the Credit Card fields are displayed,Functional,High,Failed,TQ-136
+Cart & Checkout,TQ-13,AC3,TQ-122,AC3 – Verify the Credit Card field validation,Validation,High,Blocked,TQ-136
+Cart & Checkout,TQ-13,AC4,TQ-123,AC4 – Verify a past expiration date shows the error message,Negative,High,Blocked,TQ-136
+Cart & Checkout,TQ-13,AC5,TQ-124,AC5 – Verify Buy Now Pay Later shows the monthly installments options,Functional,Medium,Failed,TQ-136
+Cart & Checkout,TQ-13,AC6,TQ-125,AC6 – Verify the Gift Card fields are displayed and validated,Validation,Medium,Failed,TQ-136
+Cart & Checkout,TQ-13,AC7,TQ-126,AC7 – Verify Cash on Delivery requires no additional fields,Functional,Medium,Failed,TQ-136
+Cart & Checkout,TQ-13,AC8,TQ-127,AC8 – Verify switching the payment method resets the form,Functional,Medium,Blocked,
+Cart & Checkout,TQ-13,AC9,TQ-128,AC9 – Verify a successful order with Cash on Delivery,Functional,High,Failed,TQ-137
+Cart & Checkout,TQ-13,AC9,TQ-129,AC9 – Verify a successful order with a credit card,Functional,High,Blocked,TQ-136
+Customer Account,TQ-14,AC1,TQ-138,AC1 – Verify the profile page displays the current profile information,Functional,High,Failed,"TQ-153, TQ-154"
+Customer Account,TQ-14,AC2,TQ-139,AC2 – Verify the profile fields can be edited,Functional,High,Passed,
+Customer Account,TQ-14,AC2,TQ-140,AC2 – Verify required fields cannot be left empty,Validation,High,Failed,TQ-155
+Customer Account,TQ-14,AC3,TQ-141,AC3 – Verify the email field is read-only,Functional,High,Failed,TQ-156
+Customer Account,TQ-14,AC4,TQ-142,AC4 – Verify a successful update shows a message that fades out after 5 seconds,Functional,High,Failed,TQ-155
+Customer Account,TQ-14,Observed (not in the ACs),TQ-143,Observed – Verify the updated values are saved after logging out and in,Functional,Medium,Blocked,TQ-155
+Customer Account,TQ-14,Observed (not in the ACs),TQ-144,Observed – Verify the Phone and Postal code fields reject letters,Validation,Low,Blocked,TQ-155
+Customer Account,TQ-15,AC1,TQ-145,AC1 – Verify the change password form displays the required fields,Functional,High,Failed,TQ-157
+Customer Account,TQ-15,AC2,TQ-146,AC2 – Verify the password strength indicator shows the five levels,Functional,High,Failed,TQ-158
+Customer Account,TQ-15,AC3,TQ-147,AC3 – Verify an error is displayed when the passwords do not match,Negative,High,Passed,
+Customer Account,TQ-15,AC4,TQ-148,AC4 – Verify an error is displayed when the current password is incorrect,Negative,High,Passed,
+Customer Account,TQ-15,AC5,TQ-149,AC5 – Verify an error is displayed when the new password equals the current one,Negative,High,Passed,
+Customer Account,TQ-15,AC6,TQ-150,AC6 – Verify a successful password change shows a message and logs the user out after 5 seconds,Functional,High,Passed,TQ-159
+Customer Account,TQ-15,Observed (not in the ACs),TQ-151,Observed – Verify the new password works and the old password no longer does,Functional,High,Failed,TQ-159
+Customer Account,TQ-15,Observed (not in the ACs),TQ-152,Observed – Verify a new password below the minimum length is rejected,Boundary,Medium,Passed,

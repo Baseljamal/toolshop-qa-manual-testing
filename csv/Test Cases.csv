@@ -1,0 +1,1354 @@
+﻿Issue key,Epic,Story,Test case,Test type,Priority,Status,Pre-conditions,Steps,Post-conditions,Actual results,Bugs
+TQ-16,Authentication,TQ-5,AC1 – Verify all required fields are displayed (Country is a dropdown),Functional,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Open the registration page
+   Expected Result: The registration form is displayed
+Step 2: Check which fields are shown
+   Expected Result: First name, Last name, Date of birth, Street, Postal code, City, State, Country, Phone, Email and Password are all present
+Step 3: Click the Country field
+   Expected Result: A dropdown list of countries opens
+Step 4: Click the State field and type a value
+   Data: Hertfordshire
+   Expected Result: State is a free-text field and accepts the typed value",N/A,"Step 2: The street field is labeled “Address” instead of “Street”. All the other documented fields are present.
+Step 4: State is a dropdown listing countries instead of a free-text field.
+Bug: TQ-45",TQ-45
+TQ-17,Authentication,TQ-5,AC1 – Verify required fields cannot be left empty,Validation,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Fill all fields with the valid test data
+   Expected Result: All fields hold valid values
+Step 2: Clear the First name field and click Register
+   Expected Result: Registration is blocked and First name is flagged as required
+Step 3: Refill First name. Repeat step 2 for each of the other 10 fields, one at a time
+   Expected Result: Each empty field blocks registration and is flagged",N/A,All 11 fields blocked registration when empty and were flagged as required.,
+TQ-18,Authentication,TQ-5,AC1 – Verify Date of birth accepts YYYY-MM-DD and rejects other formats,Validation,Medium,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Enter a valid date in Date of birth
+   Data: 1990-05-15
+   Expected Result: The value is accepted with no error
+Step 2: Enter a date in the wrong format in Date of birth
+   Data: 15/05/1990
+   Expected Result: The value is rejected or flagged as invalid
+Step 3: Enter a date that doesn’t exist in Date of birth
+   Data: 1990-13-45
+   Expected Result: The value is rejected or flagged as invalid
+Step 4: Enter text instead of a date in Date of birth
+   Data: abcd
+   Expected Result: The value is rejected or flagged as invalid",N/A,"Step 1: 1990-05-15 was accepted with no error.
+Step 2: 15/05/1990 was rejected: [Please enter a valid date in YYYY-MM-DD format].
+Step 3: 1990-13-45 was rejected: [Please enter a valid date in YYYY-MM-DD format].
+Step 4: abcd was rejected: [Please enter a valid date in YYYY-MM-DD format].",
+TQ-19,Authentication,TQ-5,AC1 – Verify Postal code and Phone accept digits only,Validation,Medium,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Enter 11118 in Postal code
+   Data: 11118
+   Expected Result: Accepted
+Step 2: Enter ABC12 in Postal code
+   Data: ABC12
+   Expected Result: Rejected or flagged
+Step 3: Enter 0791234567 in Phone
+   Data: 0791234567
+   Expected Result: Accepted
+Step 4: Enter 07912abc in Phone
+   Data: 07912abc
+   Expected Result: Rejected or flagged
+Step 5: Enter +962 79 in Phone
+   Data: +962 79
+   Expected Result: Rejected or flagged",N/A,"Step 2: ABC12 was accepted in the Postal code field with no error and the field was not flagged as invalid. The full v5 site accepts it as well.
+All other steps matched the expected results.
+Bug: TQ-466 (documentation discrepancy)",TQ-46
+TQ-20,Authentication,TQ-5,AC1 – Verify Email rejects invalid formats,Validation,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Enter john.com in Emai
+   Data: john.com
+   Expected Result: Rejected with an email format error
+Step 2: Enter john@ in Email
+   Data: john@
+   Expected Result: Rejected with an email format error
+Step 3: Enter @mail.com in Email
+   Data: @mail.com
+   Expected Result: Rejected with an email format error
+Step 4: Enter ""jo hn@mail.com"" (with a space) in Email
+   Data: jo hn@mail.com
+   Expected Result: Rejected with an email format error
+Step 5: Enter a valid email, such as basel+reg05@gmail.com
+   Data: basel+reg05@gmail.com
+   Expected Result: Accepted",N/A,"Step 1: john.com was rejected: [E-mail format is invalid].
+Step 2: john@ was rejected: [E-mail format is invalid].
+Step 3:  was rejected: [E-mail format is invalid].
+Step 4: “jo hn@mail.com”  was rejected: [E-mail format is invalid].
+Step 5: basel+reg05@gmail.com was accepted with no errors.",
+TQ-21,Authentication,TQ-5,"AC1 – Verify Email length boundary (256 accepted, 257 rejected)",Boundary,Low,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.
+• Two valid-format emails prepared with an online generator, one of exactly 256 characters and one of exactly 257.","Step 1: Enter a 256-character email
+   Data: abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd@klmnopqrstklmnopqrstklmnopqrstklmnopqrstklmnopqrstklmnopqrstklm.uvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvw.efghijklmnefghijklmnefghijklmnefghijklmnefghijklmnefghijklm.com
+   Expected Result: Accepted with no email error
+Step 2: Replace it with a 257-character email
+   Data: abcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcdefghijabcd@klmnopqrstklmnopqrstklmnopqrstklmnopqrstklmnopqrstklmnopqrstklm.uvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvwxyzabcduvw.efghijklmnefghijklmnefghijklmnefghijklmnefghijklmnefghijklmn.com
+   Expected Result: Rejected or flagged as too long","Don’t submit the form, so no account is created","Step 1: The 256-character email was accepted with no email error.
+Step 2: The 257-character email was accepted with no error and the field was not flagged. The full v5 site rejects it.
+Bug: TQ-47",TQ-47
+TQ-22,Authentication,TQ-5,AC2 – Verify the four password requirements are displayed on focus,Functional,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Look at the area around the Password field before clicking
+   Expected Result: No requirements list is visible
+Step 2: Click into the Password field
+   Expected Result: A requirements list is displayed
+Step 3: Read the list
+   Expected Result: It shows at least 8 characters, upper and lowercase letters, at least one number, and at least one special character",N/A,"Step 1: No requirements list is visible before the Password field is focused.
+Step 2: Clicking into the Password field does not display a requirements list.
+Step 3: Not executable, since no list is displayed.
+Bug: TQ-48",TQ-48
+TQ-23,Authentication,TQ-5,AC2 – Verify the password length rule matches the documentation,Boundary,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Enter Test@12 (7 characters) and click outside the field
+   Data: Test@12
+   Expected Result: The length rule is unmet
+Step 2: Enter Test@123 (8 characters)
+   Data: Test@123
+   Expected Result: The length rule is met
+Step 3: Enter Test@1234 (9 characters)
+   Data: Test@1234
+   Expected Result: no length error and registration succeeds
+Step 4: Enter Test@12345 (10 characters)
+   Data: Test@12345
+   Expected Result: no length error and registration succeeds",N/A,"Step 1: Test@12 (7 characters) was rejected with the message “Password must be minimal 10 characters long” after clicking Register. The error is not shown while typing.
+Step 2: Test@123 (8 characters) was rejected with the message “Password must be minimal 10 characters long”. Expected: accepted, since the documented minimum is 8. The full v5 site accepts an 8-character password.
+Step 3: Test@1234 (9 characters) was accepted, although the message states a minimum of 10.
+Step 4: Test@12345 (10 characters) was accepted.
+Bugs: TQ-49 (8 characters rejected), TQ-50 (message and enforced rule disagree)","TQ-49, TQ-50"
+TQ-24,Authentication,TQ-5,AC3 – Verify the rules update in real time while typing and deleting,Functional,High,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Click into the Password field
+   Expected Result: All four rules show as unmet
+Step 2: Type a
+   Data: a
+   Expected Result: The lowercase rule is marked as met immediately
+Step 3: Type A
+   Data: A
+   Expected Result: The uppercase rule is marked as met
+Step 4: Type 1
+   Data: 1
+   Expected Result: The number rule is marked as met
+Step 5: Type !
+   Data: !
+   Expected Result: The special character rule is marked as met
+Step 6: Clear the field and type Test@1234
+   Data: Test@1234
+   Expected Result: All four rules show as met
+Step 7: Delete the @ character
+   Expected Result: The special character rule returns to unmet immediately",N/A,"Blocked at step 1: no password requirements list is displayed on the registration page, so there are no rules to observe while typing or deleting. Steps 2 to 7 were not executed.
+Typing in the Password field produced no visible feedback.",TQ-48
+TQ-25,Authentication,TQ-5,AC4 – Verify the strength indicator for each level,Functional,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.","Step 1: Type abc
+   Data: abc
+   Expected Result: Weak, 20% (1 criterion)
+Step 2: Type abcdefg1
+   Data: abcdefg1
+   Expected Result: Moderate, 40% (2 criteria)
+Step 3: Type Abcdefg1
+   Data: Abcdefg1
+   Expected Result: Strong, 60% (3 criteria)
+Step 4: Type Abcdefg1!
+   Data: Abcdefg1!
+   Expected Result: Very Strong, 80% (4 criteria)
+Step 5: Type Test@1234567890
+   Data: Test@1234567890
+   Expected Result: Excellent, 100% (all criteria)
+Step 6: Delete characters from the strongest password one at a time
+   Expected Result: The label and bar drop to the matching level immediately",N/A,"Step 1: Typing abc in the Password field does not display a strength indicator. Expected: Weak, 20%.
+Steps 2 to 6: Not executed, since no indicator is displayed at any point, not on page load, on focus, or while typing.
+The strength indicator is displayed on the full v5 site.
+Bug: TQ-51",TQ-51
+TQ-26,Authentication,TQ-5,AC5 – Verify the duplicate email error and that no new account is created,Negative,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.
+• An account already exists with customer@practicesoftwaretesting.com (default account from the documentation home page).","Step 1: Fill all fields with valid data, using customer@practicesoftwaretesting.com as the email
+   Data: customer@practicesoftwaretesting.com
+   Expected Result: The form is filled
+Step 2: Click Register
+   Expected Result: The error “Email is already in use.” is displayed
+Step 3: Check the page
+   Expected Result: The user stays on the registration form and is not redirected",N/A,"Step 2: The error “User already registered - Your password hint is: Name of your cat!” was displayed. The message includes the password hint of the existing account, which the full v5 site does not show.
+Step 3: The user stayed on the registration form and was not redirected.
+Note: the message wording differs from AC5 (“Email is already in use.”). The full v5 site also uses different wording (“A customer with this email address already exists.”), so AC5 appears outdated. Listed as a documentation discrepancy.
+Bug: TQ-xx (password hint disclosed)",TQ-52
+TQ-27,Authentication,TQ-5,AC6 – Verify successful registration with valid data and redirect to login,Functional,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.
+• A new email you control and have never used, such as yourname+reg27@gmail.com","Step 1: Fill all fields with the valid test data and the new email
+   Data: basel+reg27@gmail.com
+   Expected Result: The form is filled with no errors
+Step 2: Click Register
+   Expected Result: The account is created
+Step 3: Check the page after submitting
+   Expected Result: The user is redirected to the login page",An account exists for that email with the password Test@1234.,"Step 1: The form was filled with valid data, including the new email basel+reg27@gmail.com and the password Test@123456. No validation errors were shown.
+Step 2: After clicking Register, the account was created.
+Step 3: The user was redirected to the login page.",
+TQ-28,Authentication,TQ-5,AC6 – Verify the confirmation email is received,Functional,High,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.
+• Access to the inbox of the email used in registeration.","Step 1: Register with valid data and a new email
+   Data: basel+reg28@gmail.com
+   Expected Result: The account is created and the user is redirected to the login page
+Step 2: Open the inbox (check spam too) and wait up to a few minutes
+   Expected Result: A confirmation email from the app arrives at the registered address
+Step 3: Read the email
+   Expected Result: It refers to the account created. Record the subject and content",An account is created for a new email.,"Step 1: Registration completed and the user was redirected to the login page.
+Step 2: No confirmation email arrived at basel+reg28@gmail.com after 10 minutes. Inbox, Spam, Promotions and All Mail were checked.
+Step 3: Not executable, since no email was received.
+Full v5 site: no confirmation email arrived for a new registration either.",
+TQ-29,Authentication,TQ-5,Observed – Verify a weak password is rejected and the new account can log in,Observed,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The registration page is open.
+• The account from the successful registration case exists.","Step 1: Part A: fill the form with valid data and a new email, but use abc as the password, then click Register
+   Data: email : basel+regweak@gmail.com
+   password : abc
+   Expected Result: Registration does not complete, and a password error is shown
+Step 2: Part B: open the login page
+   Expected Result: The login form is displayed
+Step 3: Log in with the email from the successful registration case and the password Test@123456
+   Data: email : basel+reg27@gmail.com
+   password : Test@123456
+   Expected Result: Login succeeds and the user is redirected to the account page
+Step 4: Log out
+   Expected Result: The user is logged out","No account is created in Part A. Part B leaves a session open, so log out at the end.","Step 1: The form was filled with valid data and a new email, with the password abc. After clicking Register, registration did not complete and the error “Password must be minimal 10 characters long” was displayed. No account was created.
+Step 2: The login page was displayed.
+Step 3: Logging in with basel+reg27@gmail.com and Test@123456 succeeded, and the user was redirected to the account page.
+Step 4: Logging out succeeded.",
+TQ-30,Authentication,TQ-6,AC1 – Verify the login form displays the email and password fields,Functional,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Open the login page
+   Expected Result: The login form is displayed
+Step 2: Check the fields on the login form
+   Expected Result: An email field, a password field and a submit button are shown
+Step 3: Check the login form for the Sign in with Google button (not applicable)
+   Expected Result: The Sign in with Google button is shown",N/A,"Step 1: The login form was displayed.
+Step 2: Email field, password field and sign in button were shown.
+Step 3: The Sign in with Google button is not shown on the with-bugs login page. The matrix in the documentation lists social login as not included in with-bugs, so this step was treated as out of scope.",
+TQ-31,Authentication,TQ-6,AC2 – Verify a customer logs in and is redirected to the account page,Functional,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Enter the customer email and password in the login form
+   Data: Email: customer@practicesoftwaretesting.com, Password: welcome01
+   Expected Result: The values are accepted in the fields
+Step 2: Click the sign in button
+   Data: None
+   Expected Result: The user is logged in and redirected to the account page (/account)",Log out.,"Step 1: The customer email customer@practicesoftwaretesting.com and the password welcome01 were entered in the login form, and the values were accepted in the fields.
+Step 2: After clicking the sign in button, the user was logged in and redirected to the account page (/account).",
+TQ-32,Authentication,TQ-6,AC2 – Verify an admin logs in and is redirected to the admin dashboard,Functional,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Enter the admin email and password in the login form
+   Data: Email: admin@practicesoftwaretesting.com, Password: welcome01
+   Expected Result: The values are accepted in the fields
+Step 2: Click the sign in button
+   Data: None
+   Expected Result: The user is logged in and redirected to the admin dashboard (/admin/dashboard)",Log out.,"Step 1: The admin email admin@practicesoftwaretesting.com and the password welcome01 were entered in the login form, and the values were accepted in the fields.
+Step 2: After clicking the sign in button, the user was logged in and redirected to the admin dashboard (/admin/dashboard).",
+TQ-33,Authentication,TQ-6,AC3 – Verify login fails with a wrong password,Negative,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Enter a registered email and a wrong password in the login form
+   Data: Email: customer@practicesoftwaretesting.com, Password: wrongpass1
+   Expected Result: The values are accepted in the fields
+Step 2: Click the sign in button
+   Data: None
+   Expected Result: The error “Invalid email or password” is displayed and the user is not logged in",N/A,"Step 1: The email customer@practicesoftwaretesting.com and the wrong password wrongpass1 were entered in the login form, and the values were accepted in the fields.
+Step 2: After clicking the sign in button, the error ""Invalid email or password"" was displayed and the user was not logged in.",
+TQ-34,Authentication,TQ-6,AC3 – Verify login fails with an unregistered email,Negative,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Enter an unregistered email and a password in the login form
+   Data: Email: nobody.unknown@mail.com, Password: Test@123456
+   Expected Result: The values are accepted in the fields
+Step 2: Click the sign in button
+   Data: None
+   Expected Result: The error ""Invalid email or password"" is displayed and the user is not logged in",N/A,"Step 1: The unregistered email nobody.unknown@mail.com and the password Test@123456 were entered in the login form, and the values were accepted in the fields.
+Step 2: After clicking the sign in button, the error ""Invalid email or password"" was displayed and the user was not logged in.",
+TQ-35,Authentication,TQ-6,AC3 – Verify login is blocked when fields are empty or the email is badly formatted,Validation,Medium,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Leave the email and password fields empty and click the sign in button
+   Data: Email: (empty), Password: (empty)
+   Expected Result: The login is refused and the user is not logged in
+Step 2: Enter a badly formatted email and a password in the login form, then click the sign in button
+   Data: Email: john.com, Password: welcome01
+   Expected Result: The login is refused and the user is not logged in
+Step 3: Enter a valid email and leave the password empty, then click the sign in button
+   Data: Email: customer@practicesoftwaretesting.com, Password: (empty)
+   Expected Result: The login is refused and the user is not logged in",N/A,"Step 1: With both fields empty, clicking the sign in button displayed the error ""Invalid email or password"". No field was flagged and the user was not logged in.
+Step 2: With the email john.com and the password welcome01, the same error was displayed. No field was flagged and the user was not logged in.
+Step 3: With the email customer@practicesoftwaretesting.com and an empty password, the same error was displayed. No field was flagged and the user was not logged in.",
+TQ-36,Authentication,TQ-6,AC4 – Verify the account locks after 3 consecutive failed attempts (message and HTTP 423),Boundary,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.
+• The lock account is registered and has no failed login attempts.
+• The browser developer tools are open on the Network tab.","Step 1: Enter the lock account email and a wrong password in the login form, then click the sign in button (attempt 1)
+   Data: Email: basel+lock@gmail.com, Password: wrongpass1
+   Expected Result: The error “Invalid email or password” is displayed
+Step 2: Repeat the same login attempt (attempt 2)
+   Data: Email: basel+lock@gmail.com, Password: wrongpass1
+   Expected Result: The error “Invalid email or password” is displayed
+Step 3: Repeat the same login attempt (attempt 3)
+   Data: Email: basel+lock@gmail.com, Password: wrongpass1
+   Expected Result: The error “Invalid email or password” is displayed
+Step 4: Try to log in again with the same wrong password (attempt 4)
+   Data: Email: basel+lock@gmail.com, Password: wrongpass1
+   Expected Result: The error “Account locked, too many failed attempts. Please contact the administrator.” is displayed
+Step 5: Check the login request in the Network tab of the developer tools
+   Data: None
+   Expected Result: The response status is 423",The lock account is locked,"Step 1: The error ""Invalid email or password"" was displayed (attempt 1).
+Step 2: The error ""Invalid email or password"" was displayed (attempt 2).
+Step 3: The error ""Invalid email or password"" was displayed (attempt 3).
+Step 4: The error ""Invalid email or password"" was displayed (attempt 4). The message ""Account locked, too many failed attempts. Please contact the administrator."" was not displayed.
+Step 5: The login request returned status 401 and not 423.
+[Attempts 5 and 6 and the correct-password login: the account was still not locked, and logging in with the correct password succeeded.]
+Bug: TQ-53",TQ-53
+TQ-37,Authentication,TQ-6,AC4 – Verify a locked account is still blocked when the correct password is entered,Negative,Medium,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.
+• The lock account is locked.","Step 1: Enter the lock account email and its correct password in the login form, then click the sign in button
+   Data: Email: yourname+lock@gmail.com, Password: Test@123456
+   Expected Result: The login is refused with the account locked message and the user is not logged in",N/A,"Not executed. The pre-condition (the lock account is locked) could not be met, because the account is not locked after repeated failed login attempts. Every failed attempt returned HTTP 401 with ""Invalid email or password"".
+Step 1: Not executed.
+Blocked by: TQ-53 (account locking not working)",TQ-53
+TQ-38,Authentication,TQ-6,AC5 – Verify the admin account is never locked after repeated failed attempts,Negative,Medium,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Enter the admin email and a wrong password in the login form, click the sign in button, and repeat 5 times
+   Data: Email: admin@practicesoftwaretesting.com, Password: wrongpass1
+   Expected Result: The error “Invalid email or password” is displayed each time and the account locked message never appears
+Step 2: Enter the admin email and the correct password in the login form, then click the sign in button
+   Data: Email: admin@practicesoftwaretesting.com, Password: welcome01
+   Expected Result: The admin logs in and is redirected to the admin dashboard",Log out of the account,"Not executed. Account locking does not occur for any account, so the admin exemption cannot be verified: a non-locking admin account would look the same as an exempt one.
+Steps 1 and 2: Not executed.
+Blocked by: TQ-53 (account locking not working)",TQ-53
+TQ-39,Authentication,TQ-6,AC6 – Verify a disabled account cannot log in,Negative,High,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.
+• The disabled account is registered and has been disabled by an administrator.","Step 1: Log out of the admin account and open the login page
+   Data: None
+   Expected Result: The login form is displayed
+Step 2: Enter the disabled account email and its correct password in the login form, then click the sign in button
+   Data: Email: the disabled spare account email, Password: Test@123456
+   Expected Result: The error “Account disabled.” is displayed and the user is not authenticated
+Step 3: Check the page after the attempt
+   Data: None
+   Expected Result: The user is not on the account page and no session was created",The disabled account stays disabled,"Not executed. The pre-condition (the disabled account has been disabled by an administrator) could not be met. In the admin area, unchecking Enabled on the user's edit page and saving does not disable the account. Changes to other fields on the same page are saved, but the Enabled checkbox is checked again when the page is reopened. No message is shown after saving.
+Steps 1 to 3: Not executed.
+Blocked by: TQ-54 (admin cannot disable a user account)",TQ-54
+TQ-40,Authentication,TQ-7,AC1 – Verify the forgot password form is displayed from the login page,Functional,High,Passed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.","Step 1: Click the Forgot password link on the login page
+   Data: None
+   Expected Result: A forgot password form is displayed
+Step 2: Check the fields on the forgot password form
+   Data: None
+   Expected Result: An email input and a submit button are shown",N/A,"Step 1: Clicking the ""Forgot your Password?"" link on the login page displayed the forgot password form (/auth/forgot-password).
+Step 2: The form shows an email input and a submit button (button label: Set New Password).",
+TQ-41,Authentication,TQ-7,AC2 – Verify the email field rejects invalid formats,Validation,Medium,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The forgot password form is open.","Step 1: Leave the email field empty and submit the form
+   Data: Email: (empty)
+   Expected Result: The form is not submitted and the email field is flagged
+Step 2: Enter an email without the at sign and submit the form
+   Data: Email: john.com
+   Expected Result: The form is not submitted and an email format error is displayed
+Step 3: Enter an email without a domain and submit the form
+   Data: Email: john@
+   Expected Result: The form is not submitted and an email format error is displayed
+Step 4: Enter an email without a local part and submit the form
+   Data: Email: @mail.com
+   Expected Result: The form is not submitted and an email format error is displayed
+Step 5: Enter an email containing a space and submit the form
+   Data: Email: jo hn@mail.com
+   Expected Result: The form is not submitted and an email format error is displayed",N/A,"Step 1: Submitting the form with the email field empty displayed the message ""Your password is successfully updated!"". The field was not flagged and no error was shown.
+Steps 2 to 5: The emails john.com, john@, @mail.com and ""jo hn@mail.com"" (with a space) were each accepted and displayed the same message.
+Bug: TQ-55",TQ-55
+TQ-42,Authentication,TQ-7,AC3 – Verify a reset for a registered email shows a confirmation and sends the new password,Functional,High,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The forgot password form is open.
+• The forgot account is registered with the password Test@123456 and its inbox can be accessed.","Step 1: Enter the forgot account email in the email field
+   Data: Email: yourname+forgot@gmail.com
+   Expected Result: The email is accepted with no format error
+Step 2: Submit the form
+   Data: None
+   Expected Result: A confirmation message is displayed
+Step 3: Wait 3 seconds and watch the confirmation message
+   Data: None
+   Expected Result: The confirmation message fades out after 3 seconds
+Step 4: Open the forgot account inbox, including the spam folder, and wait up to a few minutes
+   Data: None
+   Expected Result: An email with a newly generated password arrives at the forgot account address",The forgot account password has changed to the one in the email,"Step 1: The forgot account email basel+forgot@gmail.com  was accepted with no format error.
+Step 2: After submitting, the message ""Your password is successfully updated!"" was displayed. The same message is displayed for an empty, an invalid and an unregistered email, so it does not show that a reset took place.
+Step 3: The message [faded out after about 3 seconds / did not fade out].
+Step 4: No email with a new password arrived at basel+forgot@gmail.com after 10 minutes. Inbox, Spam, Promotions and All Mail were checked. Email delivery could not be verified on the hosted sites.
+Blocked: step 4 could not be verified.",
+TQ-43,Authentication,TQ-7,AC3 – Verify the new password works and the old password no longer does,Observed,High,Blocked,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The login page is open.
+• A password reset was completed for the forgot account and the new password was received by email.","Step 1: Enter the forgot account email and the old password in the login form, then click the sign in button
+   Data: Email: yourname+forgot@gmail.com, Password: Test@123456
+   Expected Result: The error “Invalid email or password” is displayed and the user is not logged in
+Step 2: Enter the forgot account email and the new password from the email in the login form, then click the sign in button
+   Data: Email: yourname+forgot@gmail.com, Password: the password from the reset email
+   Expected Result: The user is logged in and redirected to the account page (/account)",Log out of the account,"Not executed. The pre-condition (the new password was received by email) could not be met, because no reset email arrived. Steps 1 and 2: Not executed.
+Blocked by: email delivery could not be verified.",
+TQ-44,Authentication,TQ-7,AC4 – Verify an error is displayed for an unregistered email,Negative,High,Failed,"• The with-bugs site is open in the browser.
+• The user is logged out.
+• The forgot password form is open.","Step 1: Enter an unregistered email in the email field
+   Data: Email: nobody.unknown@mail.com
+   Expected Result: The email is accepted with no format error
+Step 2: Submit the form
+   Data: None
+   Expected Result: An error message is displayed and no confirmation message appears",N/A,"Step 1: The unregistered email nobody.unknown@mail.com was accepted with no format error.
+Step 2: After submitting, the message ""Your password is successfully updated!"" was displayed and no error appeared. Expected: an error message and no confirmation.
+Bug: TQ-55",TQ-55
+TQ-56,Product Catalog,TQ-8,"AC1 – Verify the product grid shows an image, name and price on each card",Functional,High,Passed,• The with-bugs site is open on the home page.,"Step 1: Open the home page
+   Data: None
+   Expected Result: A grid of product cards is displayed
+Step 2: Check each card in the first page of the grid
+   Data: None
+   Expected Result: Each card shows a product image, a name and a price",N/A,"Step 1: Opening the home page displayed a grid of product cards [9].
+Step 2: Every card on the first page showed a product image, a name and a price.",
+TQ-57,Product Catalog,TQ-8,AC2 – Verify clicking a product card opens its detail page,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Click the first product card
+   Data: None
+   Expected Result: The product detail page of that product is displayed
+Step 2: Go back to the product overview and click a different product card
+   Data: None
+   Expected Result: The product detail page of the second product is displayed",N/A,"Step 1: Clicking on the first product card displayed the product detail page of the product.
+Step 2: Going back and clicking on a different product card displayed the product detail page for that other product.",
+TQ-58,Product Catalog,TQ-8,AC3 – Verify pagination controls are displayed and change the grid,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• There are more products than fit on one page.","Step 1: Scroll below the product grid
+   Data: None
+   Expected Result: Pagination controls are displayed below the grid
+Step 2: Click page number 2
+   Data: Page: 2
+   Expected Result: The grid updates to show a different set of products
+Step 3: Click page number 1
+   Data: Page: 1
+   Expected Result: The grid shows the first set of products again",N/A,"Step 1: Pagination controls are displayed below the grid.
+Step 2: The grid shows a different set of products when clicking number 2 in pagination controls.
+Step 3: The grid shows the first set of products after clicking number 1 in pagination controls.",
+TQ-59,Product Catalog,TQ-8,AC4 – Verify a valid search shows only matching products,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Enter a search term in the search field
+   Data: Search term: hammer
+   Expected Result: The term is accepted in the field
+Step 2: Submit the search
+   Data: None
+   Expected Result: The grid updates to show only products matching the search term",N/A,"Step 1: The search field accepted the term hammer.
+Step 2: The grid was updated to show only products matching the search term after submitting the search.",
+TQ-60,Product Catalog,TQ-8,AC4 – Verify a search resets the active filters,Functional,Medium,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Check one category and one brand in the sidebar
+   Data: Category: Hand Tools, Brand: any brand
+   Expected Result: The grid shows only products matching the selected category and brand
+Step 2: Enter a search term and submit the search
+   Data: Search term: hammer
+   Expected Result: The grid shows products matching the search term
+Step 3: Check the sidebar filters
+   Data: None
+   Expected Result: All filters are reset and no category or brand checkbox is checked",N/A,"Step 1: The grid showed only products matching the selected category and brand.
+Step 2: The grid showed products matching the search term hammer.
+Step 3: All filters were reset and no category or brand checkbox is checked after the search term was submitted.",
+TQ-61,Product Catalog,TQ-8,AC4 – Verify the search accepts the minimum and maximum query lengths,Boundary,Medium,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Enter a 3-character search term and submit the search
+   Data: Search term: saw
+   Expected Result: The search is accepted and the grid updates to show only matching products
+Step 2: Enter a 40-character search term and submit the search
+   Data: Search term: abcdefghijabcdefghijabcdefghijabcdefghij
+   Expected Result: The search is accepted and the grid updates",N/A,"Step 1: The grid was updated to show only products matching the accepted search term saw.
+Step 2: The grid was updated and the term abcdefghijabcdefghijabcdefghijabcdefghij was accepted with no products matching it.",
+TQ-62,Product Catalog,TQ-8,AC5 – Verify the category filter shows only products from the selected categories,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Check one category checkbox in the sidebar
+   Data: Category: Hammer
+   Expected Result: The grid shows only products from that category
+Step 2: Check a second category checkbox
+   Data: Category: Grinder
+   Expected Result: The grid shows only products from the two selected categories
+Step 3: Uncheck both categories
+   Data: None
+   Expected Result: The grid shows all products again",N/A,"Step 1: Checking the child category Hammer showed only products from that category. Parent categories have no checkbox in the sidebar, so child categories were used.
+Step 2: Checking a second child category Grinder showed only products from the two categories.
+Step 3: Unchecking both categories showed all products again.",
+TQ-63,Product Catalog,TQ-8,AC6 – Verify checking a parent category checks its children and unchecking all children unchecks the parent,Functional,Medium,Failed,"• The with-bugs site is open on the home page.
+• The sidebar shows a parent category with child categories.","Step 1: Check the parent category checkbox
+   Data: Category: Hand Tools
+   Expected Result: All child category checkboxes under it are checked
+Step 2: Uncheck every child category checkbox one by one
+   Data: None
+   Expected Result: The parent category checkbox is unchecked",N/A,"Step 1: The parent category [Hand Tools] has no checkbox in the sidebar, so it could not be checked. Only child categories have checkboxes.
+Step 2: Not executed, since a parent checkbox cannot be checked or unchecked.
+The full v5 site shows a checkbox on the parent category and checks its children when it is checked.
+Bug: TQ-86",TQ-86
+TQ-64,Product Catalog,TQ-8,AC7 – Verify the brand filter shows only products from the selected brands,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Check one brand checkbox in the sidebar
+   Data: Brand: any brand from the list
+   Expected Result: The grid shows only products from that brand
+Step 2: Check a second brand checkbox
+   Data: Brand: a second brand from the list
+   Expected Result: The grid shows only products from the two selected brands",N/A,"Step 1: Checking one brand showed only products from that brand.
+Step 2: Checking a second brand showed only products from both brands.",
+TQ-65,Product Catalog,TQ-8,AC8 – Verify combined category and brand filters show only products matching both,Functional,High,Passed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Check a category and a brand in the sidebar
+   Data: Category: Hammer, Brand: any brand
+   Expected Result: The grid shows only products that belong to both the selected category and the selected brand
+Step 2: Check a combination that has no matching products
+   Data: Category: Sander, Brand: a brand with no Sander products
+   Expected Result: The grid shows no products from outside the selected filters",N/A,"Step 1: The grid showed products matching both the selected category and the selected brand.
+Step 2: The grid showed no products from outside the selected filters.",
+TQ-66,Product Catalog,TQ-8,AC9 – Verify sorting by name,Functional,High,Failed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Select a sort option
+   Data: Sort: Name (A - Z)
+   Expected Result: The grid reloads and the products are ordered alphabetically by name from A to Z
+Step 2: Select a sort option
+   Data: Sort: Name (Z - A)
+   Expected Result: The grid reloads and the products are ordered alphabetically by name from Z to A",N/A,"Step 1: Selecting Name (A - Z) reloaded the grid with the products ordered from Z to A. The first product was Wood Saw and the last on the page was Adjustable Wrench.
+Step 2: Selecting Name (Z - A) reloaded the grid with the products ordered from A to Z. The first product was Adjustable Wrench and the last on the page was Wood Saw.
+Bug: TQ-87",TQ-87
+TQ-67,Product Catalog,TQ-8,AC9 – Verify sorting by price,Functional,High,Failed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Select a sort option
+   Data: Sort: Price (Low - High)
+   Expected Result: The grid reloads and the products are ordered by price from lowest to highest
+Step 2: Select a sort option
+   Data: Sort: Price (High - Low)
+   Expected Result: The grid reloads and the products are ordered by price from highest to lowest",N/A,"Step 1: Selecting Price (Low - High) reloaded the grid with the products ordered from the highest to the lowest price. The first product’s price was $125.23 and the last on the page was $46.50.
+Step 2: Selecting Price (High - Low) reloaded the grid with the products ordered from the lowest price to the highest price. The first product’s price was $4.92 and the last on the page was $13.96.
+Bug: TQ-87",TQ-87
+TQ-68,Product Catalog,TQ-8,AC10 – Verify the price range slider is displayed with the default range,Functional,Medium,Passed,• The with-bugs site is open on the home page.,"Step 1: Look for the price range slider in the sidebar
+   Data: None
+   Expected Result: A price range slider is displayed
+Step 2: Check the slider's handles and labels
+   Data: None
+   Expected Result: The default range is $1 to $100 and the maximum of the slider is $200",N/A,"Step 1: The price range slider was displayed in the sidebar.
+Step 2: The slider showed that the default range is $1 to $100 and the maximum is $200.",
+TQ-69,Product Catalog,TQ-8,AC11 – Verify adjusting the price range shows only products within it,Boundary,High,Failed,"• The with-bugs site is open on the home page.
+• The product grid is displayed.","Step 1: Drag the slider handles to a new range
+   Data: Minimum: $50, Maximum: $100
+   Expected Result: The grid shows only products priced between $50 and $100
+Step 2: Drag the maximum handle to the top of the slider
+   Data: Minimum: $1, Maximum: $200
+   Expected Result: The grid shows only products priced between $1 and $200
+Step 3: Drag both handles so that they cover a narrow range with few products
+   Data: Minimum: $190, Maximum: $200
+   Expected Result: The grid shows only products priced between $190 and $200, or no products if none match",N/A,"Step 1: After dragging the handles to $50 and $100, the grid did not update. It kept the previous results, and products priced outside $50 to $100 such as Pliers ($12.01) were still shown.
+Step 2: After dragging the maximum handle to $200 with the minimum at $1, the grid did not update and kept the previous results.
+Step 3: After setting the range to $190 and $200, the grid did not update and kept the previous results.
+The slider handles and range labels moved and showed the selected values.
+The full v5 site updates the grid to show only products within the selected range.
+Bug: TQ-88",TQ-88
+TQ-70,Product Catalog,TQ-8,AC12 – Verify a discounted product shows the original and the discounted price,Functional,Medium,Blocked,"• The with-bugs site is open on the home page.
+• A product with a discount is available in the grid.","Step 1: Find a product card that has a discount in the grid
+   Data: None
+   Expected Result: The card shows the original price with a strikethrough
+Step 2: Check the same card
+   Data: None
+   Expected Result: The discounted price is shown below the original price",N/A,"Not executed. The pre-condition (a discounted product is available in the grid) could not be met. No product with a discount was found on the with-bugs site after checking all pages of the grid. No card displayed a strikethrough original price or a discounted price.
+Steps 1 and 2: Not executed.
+Blocked: no discounted product available on the with-bugs site. The full v5 site also shows no discounted products.",
+TQ-71,Product Catalog,TQ-8,AC13 – Verify an out of stock product shows the Out of stock label,Functional,Medium,Passed,"• The with-bugs site is open on the home page.
+• A product with no stock is available in the grid.","Step 1: Find a product card that has no stock in the grid
+   Data: None
+   Expected Result: The card displays ""Out of stock""",N/A,Step 1: A product that has no stock was found and it displayed the message “Out of stock“.,
+TQ-72,Product Catalog,TQ-9,AC1 – Verify the product detail page shows the product information,Functional,High,Passed,• The with-bugs site is open on the home page.,"Step 1: Click an in-stock product card
+   Data: Product: any in-stock product
+   Expected Result: The product detail page is displayed
+Step 2: Check the information shown on the page
+   Data: None
+   Expected Result: The product image, name, description, price, category badge and brand badge are shown",N/A,"Step 1: After clicking on a product card, it’s detail page was displayed.
+Step 2: the detail page showed all the required information.",
+TQ-73,Product Catalog,TQ-9,"AC2 – Verify a discounted product shows the original price, the discounted price and a discount badge",Functional,Medium,Blocked,"• The with-bugs site is open on the home page.
+• A discounted product is available.","Step 1: Open the detail page of a discounted product
+   Data: Product: any product with a discount
+   Expected Result: The product detail page is displayed
+Step 2: Check the price area
+   Data: None
+   Expected Result: The original price is shown with a strikethrough
+Step 3: Check the price area again
+   Data: None
+   Expected Result: The discounted price and a discount percentage badge are displayed",N/A,"Not executed. The pre-condition (a discounted product is available) could not be met. No product with a discount was found on the with-bugs site after checking all pages of the grid.
+Blocked: no discounted product available on the with-bugs site. The full v5 site also shows no discounted products.",
+TQ-74,Product Catalog,TQ-9,AC3 – Verify the quantity selector is displayed with a default quantity of 1,Functional,High,Passed,• The with-bugs site is open on the detail page of an in-stock product.,"Step 1: Check the quantity area
+   Data: None
+   Expected Result: A quantity input field is displayed with a plus (+) button and a minus (-) button
+Step 2: Read the value in the quantity input
+   Data: None
+   Expected Result: The default quantity is 1",N/A,"Step 1: The quantity input field was displayed with a plus and a minus buttons.
+Step 2: The default quantity value is 1.",
+TQ-75,Product Catalog,TQ-9,"AC4, AC5, AC6 – Verify the plus and minus buttons change the quantity and the minimum is 1",Boundary,High,Failed,"• The with-bugs site is open on the detail page of an in-stock product.
+• The quantity is 1.","Step 1: Click the plus button
+   Data: None
+   Expected Result: The quantity increases by 1 and shows 2
+Step 2: Click the plus button again
+   Data: None
+   Expected Result: The quantity increases by 1 and shows 3
+Step 3: Click the minus button
+   Data: None
+   Expected Result: The quantity decreases by 1 and shows 2
+Step 4: Click the minus button until the quantity is 1, then click it once more
+   Data: None
+   Expected Result: The quantity stays at 1",N/A,"Step 1: Clicking the plus button did not change the quantity. It stayed at 1.
+Step 2: Clicking the plus button again did not change the quantity. It stayed at 1.
+Step 3: Clicking the minus button did not change the quantity. It stayed at 1.
+Step 4: Clicking the minus button repeatedly kept the quantity at 1. This matches the expected result only because the buttons have no effect.
+The buttons show no error when clicked. Typing a quantity directly in the input works.
+The full v5 site changes the quantity as expected when the buttons are clicked.
+Bug: TQ-89",TQ-89
+TQ-76,Product Catalog,TQ-9,AC7 – Verify a quantity typed into the input is accepted,Functional,Medium,Failed,• The with-bugs site is open on the detail page of an in-stock product.,"Step 1: Clear the quantity input and type a number
+   Data: Quantity: 5
+   Expected Result: The quantity is updated to 5
+Step 2: Clear the quantity input and type a larger number
+   Data: Quantity: 250
+   Expected Result: The quantity is updated to 250",N/A,"Step 1: Typing 5 in the quantity input updated the quantity to 5.
+Step 2: Typing 250 was not accepted. The message ""You can order at most 99 of this product."" was displayed, stating a maximum of 99. The quantity was set to 99.
+The full v5 site behaves the same way, with a maximum of 99.
+Note: AC7 states a limit of 999,999,999. The application enforces 99 in both versions.
+Bug: TQ-90",TQ-90
+TQ-77,Product Catalog,TQ-9,"AC7 – Verify typed quantities are limited between 1 and 999,999,999",Boundary,High,Failed,• The with-bugs site is open on the detail page of an in-stock product.,"Step 1: Clear the quantity input and type zero
+   Data: Quantity: 0
+   Expected Result: The quantity is set to 1
+Step 2: Clear the quantity input and type a negative number
+   Data: Quantity: -5
+   Expected Result: The quantity is set to 1
+Step 3: Clear the quantity input and type the maximum allowed value
+   Data: Quantity: 999999999
+   Expected Result: The quantity stays at 999999999
+Step 4: Clear the quantity input and type a value above the maximum
+   Data: Quantity: 1000000000
+   Expected Result: The quantity is set to 999999999",N/A,"Step 1: Typing 0 set the quantity to 1.
+Step 2: Typing -5 set the quantity to 1.
+Step 3: Typing 999999999 was not accepted. The message ""You can order at most 99 of this product."" was displayed and the quantity was set to 99. Expected: 999999999.
+Step 4: Typing 1000000000 was not accepted. The message ""You can order at most 99 of this product."" was displayed and the quantity was set to 99. Expected: 999999999.
+The full v5 site behaves the same way, with a maximum of 99.
+Bug: TQ-90",TQ-90
+TQ-78,Product Catalog,TQ-9,AC8 – Verify adding a product to the cart with a selected quantity,Functional,High,Failed,"• The with-bugs site is open on the detail page of an in-stock product.
+• The cart is empty.","Step 1: Set the quantity
+   Data: Quantity: 3
+   Expected Result: The quantity shows 3
+Step 2: Click the Add to Cart button
+   Data: None
+   Expected Result: The message ""Product added to shopping cart."" is displayed
+Step 3: Open the cart
+   Data: None
+   Expected Result: The product is in the cart with a quantity of 3",Remove the product from the cart,"Step 1: Typing 3 in the quantity input set the quantity to 3.
+Step 2: Clicking Add to Cart displayed a red error message ""Oeps something went wrong"" instead of ""Product added to shopping cart.""
+Step 3: The cart contained the product with a quantity of 3. The product was added despite the error message.
+The full v5 site displays ""Product added to shopping cart."" for the same action.
+Bug: TQ-91",TQ-91
+TQ-79,Product Catalog,TQ-9,AC9 – Verify an out of stock product cannot be added to the cart,Negative,High,Passed,"• The with-bugs site is open.
+• An out of stock product that is not a rental item is available.","Step 1: Open the detail page of the out of stock product
+   Data: Product: any product showing Out of stock
+   Expected Result: The product detail page is displayed
+Step 2: Check the Add to Cart button
+   Data: None
+   Expected Result: The Add to Cart button is disabled
+Step 3: Check the stock text
+   Data: None
+   Expected Result: ""Out of stock"" is shown in red",N/A,"Step 1: Product detail page was displayed after clicking on an out of stock product.
+Step 2: The Add to Cart button was disabled.
+Step 3: “Out of stock“ was shown in red.",
+TQ-80,Product Catalog,TQ-9,AC10 – Verify a rental product shows a duration slider instead of the plus and minus buttons,Functional,Medium,Passed,"• The with-bugs site is open.
+• A rental product is available.","Step 1: Open the detail page of a rental product
+   Data: Product: any rental product
+   Expected Result: The product detail page is displayed
+Step 2: Check the quantity area
+   Data: None
+   Expected Result: A duration slider from 1 to 10 hours is shown, and the plus and minus buttons are not shown",N/A,"Step 1: The detail page of a rental product (Bulldozer) was displayed.
+Step 2: A duration slider from 1 to 10 was shown instead of the plus and minus buttons.",
+TQ-81,Product Catalog,TQ-9,AC10 – Verify the rental total price equals the hourly rate multiplied by the duration,Boundary,High,Passed,"• The with-bugs site is open on the detail page of a rental product.
+• The hourly rate is noted.","Step 1: Set the slider to the minimum duration
+   Data: Duration: 1 hour
+   Expected Result: The total price equals the hourly rate multiplied by 1
+Step 2: Set the slider to a middle duration
+   Data: Duration: 5 hours
+   Expected Result: The total price equals the hourly rate multiplied by 5
+Step 3: Set the slider to the maximum duration
+   Data: Duration: 10 hours
+   Expected Result: The total price equals the hourly rate multiplied by 10",N/A,"Step 1: With the duration set to 1 hour, the total price was $147.50, which equals the hourly rate of $147.50 multiplied by 1.
+Step 2: With the duration set to 5 hours, the total price was $737.5, which equals the hourly rate of $147.50 multiplied by 5.
+Step 3: With the duration set to 10 hours, the total price was $1475, which equals the hourly rate of $147.50 multiplied by 10.",
+TQ-82,Product Catalog,TQ-9,AC11 – Verify a logged-in user can add a product to favorites,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The product is not yet in the favorites.","Step 1: Open the detail page of an in-stock product
+   Data: Product: any in-stock product
+   Expected Result: The product detail page is displayed
+Step 2: Click Add to Favorites
+   Data: None
+   Expected Result: The message ""Product added to your favorites list."" is displayed",The product is in the favorites of the registered account. Log out,"Step 1: The detail page of the product Pliers was displayed.
+Step 2: Clicking Add to Favorites displayed a red error message ""Oeps, something went wrong"" instead of ""Product added to your favorites list."".
+The product Pliers was added to the favorites despite the error message. It appears once in the favorites list of the account.
+The full v5 site displays ""Product added to your favorites list."" for the same action.
+Bug: TQ-92",TQ-92
+TQ-83,Product Catalog,TQ-9,AC12 – Verify adding the same product to favorites twice shows a message,Negative,Medium,Passed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The product is already in the favorites.","Step 1: Open the detail page of the product that is already in the favorites
+   Data: Product: the product from the previous case
+   Expected Result: The product detail page is displayed
+Step 2: Click Add to Favorites
+   Data: None
+   Expected Result: The message ""Product already in your favorites list."" is displayed",Log out,"Step 1: The product detail page of the product that is already in the favorites was displayed.
+Step 2: The message ""Product already in your favorites list."" was displayed.",
+TQ-84,Product Catalog,TQ-9,AC13 – Verify a logged-out user cannot add a product to favorites,Negative,High,Passed,"• The with-bugs site is open.
+• The user is logged out.","Step 1: Open the detail page of an in-stock product
+   Data: Product: any in-stock product
+   Expected Result: The product detail page is displayed
+Step 2: Click Add to Favorites
+   Data: None
+   Expected Result: The message ""Unauthorized, can not add product to your favorite list."" is displayed",N/A,"Step 1: The detail page of the product was displayed while the user was logged out.
+Step 2: Clicking Add to Favorites displayed the message ""Unauthorized, can not add product to your favorite list."" The product was not added to any favorites list.",
+TQ-85,Product Catalog,TQ-9,AC14 – Verify related products are shown on the detail page,Functional,Low,Passed,• The with-bugs site is open on the detail page of an in-stock product.,"Step 1: Scroll below the main product information
+   Data: None
+   Expected Result: Related products are shown",N/A,Step 1: Scrolling below the main product information on the detail page of Pliers displayed a related products section with 4 products.,
+TQ-93,Cart & Checkout,TQ-10,AC1 – Verify the cart table displays the required columns,Functional,High,Failed,"• The with-bugs site is open.
+• The cart contains one in-stock product.","Step 1: Navigate to the checkout page by clicking the cart icon
+   Data: None
+   Expected Result: The cart step of the checkout is displayed
+Step 2: Check the headers of the cart table
+   Data: None
+   Expected Result: The columns Item, Quantity, Price, Total and Actions are displayed",N/A,"Step 1: Opening the cart on the checkout page displayed the cart step with a table.
+Step 2: The table headers are [Item, Quantity, Price, Total, Total]. The header Actions is not displayed. The last column is labeled ""Total"" and contains the delete button for each item, so the table has two columns with the same name.
+The full v5 site shows the headers Item, Quantity, Price, Total and no header for actions.
+Bug: TQ-108",TQ-108
+TQ-94,Cart & Checkout,TQ-10,AC1 – Verify the cart shows the details of the added product,Functional,High,Failed,"• The with-bugs site is open.
+• The cart is empty.","Step 1: Add a product to the cart with a quantity of 2
+   Data: Product: in-stock product 1, Quantity: 2
+   Expected Result: The product is added to the cart
+Step 2: Open the cart on the checkout page
+   Data: None
+   Expected Result: The table shows one row with the product name, a quantity of 2 and the unit price from the product page
+Step 3: Check the total of the row
+   Data: None
+   Expected Result: The total equals the unit price multiplied by 2",Empty the cart.,"Step 1: Adding Hammer to the cart with a quantity of 2 added the product to the cart. The red error message was displayed, as in TQ-91.
+Step 2: The cart table showed one row with the product name, a quantity of 2 and the unit price $12.58 from the product page.
+Step 3: The row total shows 0 instead of $12.58 multiplied by 2 = $25.16. The cart total is calculated correctly at $25.16.
+The row total is also 0 for a quantity of 1 and for a different product.
+The full v5 site shows the row total as $25.16.
+Bug: TQ-109",TQ-109
+TQ-95,Cart & Checkout,TQ-10,AC2 – Verify changing a quantity recalculates the totals and shows a message,Functional,High,Failed,"• The with-bugs site is open on the checkout page.
+• The cart contains in-stock product 1 with a quantity of 1.","Step 1: Change the quantity of the item in the cart table
+   Data: Quantity: 3
+   Expected Result: The message ""Product quantity updated."" is displayed
+Step 2: Check the item total and the cart total
+   Data: None
+   Expected Result: The item total equals the unit price multiplied by 3, and the cart total is recalculated to match",Empty the cart.,"Step 1: Changing the quantity of the item to 3 displayed no message.
+Step 2: After the change, the cart total was recalculated to $37.74, which matches the unit price $12.58 multiplied by 3. The row total stayed at 0.
+Bug: TQ-109",TQ-109
+TQ-96,Cart & Checkout,TQ-10,AC3 – Verify deleting an item removes it and recalculates the cart total,Functional,High,Failed,"• The with-bugs site is open on the checkout page.
+• The cart contains in-stock product 1 and in-stock product 2, with a quantity of 1 each.","Step 1: Click the delete button on the first item
+   Data: Item: in-stock product 1
+   Expected Result: The item is removed from the cart table
+Step 2: Check the cart total
+   Data: None
+   Expected Result: The cart total equals the total of the remaining item",Empty the cart.,"Step 1: Clicking the delete button of in-stock product 1 had no visible effect. The item stayed in the cart table. No message was displayed. The item was still in the cart after reloading the page.
+Step 2: The cart total did not change. It stayed at $59.08, which still includes the item.
+The full v5 site removes the item and recalculates the cart total.
+Bug: TQ-110",TQ-110
+TQ-97,Cart & Checkout,TQ-10,AC4 – Verify an empty cart shows the empty cart message,Functional,Medium,Blocked,"• The with-bugs site is open on the checkout page.
+• The cart contains one in-stock product.","Step 1: Click the delete button on the only item
+   Data: None
+   Expected Result: The item is removed from the cart
+Step 2: Check the cart page
+   Data: None
+   Expected Result: The message ""Your shopping cart is empty"" is displayed",N/A,"Not executed. The step could not be run because the delete button does not remove the item from the cart (TQ-110), so the cart could not be emptied from the cart page.
+Step 1: Clicking the delete button on the only item had no effect, and the item stayed in the cart.
+Step 2: Not executed, since the cart was not empty.
+Blocked by: TQ-110",TQ-110
+TQ-98,Cart & Checkout,TQ-10,AC5 – Verify clicking Proceed advances to the next checkout step,Functional,High,Passed,"• The with-bugs site is open on the checkout page.
+• The cart contains one in-stock product.","Step 1: Check the Proceed button
+   Data: None
+   Expected Result: The Proceed button is displayed and enabled
+Step 2: Click the Proceed button
+   Data: None
+   Expected Result: The cart step is left and the next checkout step is displayed",Empty the cart.,"Step 1: The Proceed button was displayed below the cart table and was enabled. The button label on the page is ""Proceed to Checkout"".
+Step 2: Clicking the Proceed button left the cart step and displayed the next checkout step (the login form for a logged-out user / a text asking to proceed to bailing address for a logged-in user).",
+TQ-99,Cart & Checkout,TQ-10,AC6 – Verify a discounted item shows a discount badge with both prices,Functional,Medium,Blocked,"• The with-bugs site is open and the cart is empty.
+• A discounted product is available.","Step 1: Add a discounted product to the cart
+   Data: Product: the discounted product
+   Expected Result: The product is added to the cart
+Step 2: Open the cart on the checkout page and check the product name
+   Data: None
+   Expected Result: A discount badge is shown next to the product name
+Step 3: Check the price of the item
+   Data: None
+   Expected Result: Both the original price and the discounted price are displayed",Empty the cart.,"Not executed. The pre-condition (a discounted product is available) could not be met. No product with a discount was found on the with-bugs site, so no discounted item could be added to the cart.
+Step 1: Not executed, since no discounted product exists.
+Steps 2 and 3: Not executed.
+Blocked: no discounted product available on the with-bugs site. The full v5 site also shows no discounted products.",
+TQ-100,Cart & Checkout,TQ-10,AC7 – Verify the 15% combined discount is applied for rental and non-rental items,Functional,High,Failed,"• The with-bugs site is open and the cart is empty.
+• A rental product is available.","Step 1: Add one non-rental product and one rental product to the cart
+   Data: Products: in-stock product 1 and the rental product
+   Expected Result: Both products are in the cart
+Step 2: Open the cart on the checkout page and check the totals
+   Data: None
+   Expected Result: The cart shows the subtotal, the discount amount and the final total
+Step 3: Calculate 15% of the subtotal and compare the numbers
+   Data: Discount: 15% of the subtotal
+   Expected Result: The discount amount equals 15% of the subtotal, and the final total equals the subtotal minus the discount amount",Empty the cart.,"Step 1: A non-rental product (Hammer) and a rental product (Crane) were added to the cart. Both appear in the cart table.
+Step 2: The cart displays only a total of $166.08. No subtotal, no discount amount and no 15% discount line are shown.
+Step 3: The items add up to $166.08 (Hammer: $12.58 + Crane: $153.50). The displayed total equals the sum, so no 15% discount was applied. Expected: a discount of $24.91, which is 15% of $166.08 and a final total of $166.08 - $24.91.
+The full v5 site shows the subtotal, the discount amount and the final total for the same cart.
+Bug: TQ-111",TQ-111
+TQ-101,Cart & Checkout,TQ-10,AC8 – Verify the combined discount is removed when all rental items are removed,Functional,High,Blocked,"• The with-bugs site is open on the checkout page.
+• The cart contains in-stock product 1 and the rental product, and the combined discount is displayed.","Step 1: Click the delete button on the rental item
+   Data: Item: the rental product
+   Expected Result: The rental item is removed from the cart
+Step 2: Check the totals
+   Data: None
+   Expected Result: The 15% combined discount is no longer shown, and the total equals the regular subtotal",Empty the cart.,"Not executed. The pre-condition (the cart contains a non-rental item and a rental item, and the 15% combined discount is displayed) could not be met, because the combined discount is never applied (TQ-111). The step also could not be run, because the delete button does not remove items from the cart (TQ-110).
+Step 1: Not executed.
+Step 2: Not executed.
+Blocked by: TQ-111 (15% combined discount is not applied), TQ-110 (delete button does not remove the item)",
+TQ-102,Cart & Checkout,TQ-10,AC8 – Verify the combined discount is removed when all non-rental items are removed,Functional,Medium,Blocked,"• The with-bugs site is open on the checkout page.
+• The cart contains in-stock product 1 and the rental product, and the combined discount is displayed.","Step 1: Click the delete button on the non-rental item
+   Data: Item: in-stock product 1
+   Expected Result: The non-rental item is removed from the cart
+Step 2: Check the totals
+   Data: None
+   Expected Result: The 15% combined discount is no longer shown, and the total equals the regular subtotal",Empty the cart.,"Not executed. The pre-condition (the cart contains a non-rental item and a rental item, and the 15% combined discount is displayed) could not be met, because the combined discount is never applied (TQ-111). The step also could not be run, because the delete button does not remove items from the cart (TQ-110).
+Step 1: Not executed.
+Step 2: Not executed.
+Blocked by: TQ-111 (15% combined discount is not applied), TQ-110 (delete button does not remove the item)",
+TQ-103,Cart & Checkout,TQ-11,AC1 – Verify a guest sees the login step after proceeding from the cart,Functional,High,Passed,"• The with-bugs site is open and the user is logged out.
+• The cart contains one in-stock product.","Step 1: Open the cart on the checkout page
+   Data: None
+   Expected Result: The cart step is displayed
+Step 2: Click the Proceed to Checkout button
+   Data: None
+   Expected Result: A login form is displayed as the next step of the checkout",Empty the cart.,"Step 1: Opening the cart on the checkout page while logged out displayed the cart step with the product Pliers] in the table.
+Step 2: Clicking the Proceed to Checkout button displayed a login form as the next step of the checkout.",
+TQ-104,Cart & Checkout,TQ-11,AC2 – Verify the checkout login form displays the required fields,Functional,Medium,Passed,"• The with-bugs site is open and the user is logged out.
+• The checkout login step is displayed.","Step 1: Check the fields on the login form
+   Data: None
+   Expected Result: An email field and a password field are shown
+Step 2: Check the form for a submit button
+   Data: None
+   Expected Result: A submit button is available",Empty the cart.,"Step 1: The login form on the checkout login step showed an email field and a password field.
+Step 2: A submit button labeled ""Login"" was available below the fields.",
+TQ-105,Cart & Checkout,TQ-11,AC4 – Verify a successful login during checkout leads to the billing address step,Functional,High,Passed,"• The with-bugs site is open and the user is logged out.
+• The checkout login step is displayed with one product in the cart.","Step 1: Enter the customer email and password in the login form
+   Data: Email: customer@practicesoftwaretesting.com, Password: welcome01
+   Expected Result: The values are accepted in the fields
+Step 2: Submit the form
+   Data: None
+   Expected Result: The user is authenticated
+Step 3: Proceed to the next step
+   Data: None
+   Expected Result: The billing address step is displayed",Log out and empty the cart.,"Step 1: The email customer@practicesoftwaretesting.com and the password welcome01 were entered in the checkout login form, and the values were accepted in the fields.
+Step 2: After submitting the form, the user was authenticated and the page showed the message ""You are already signed in as Jane Doe"".
+Step 3: Clicking Proceed displayed the billing address step.",
+TQ-106,Cart & Checkout,TQ-11,Observed – Verify a failed login during checkout does not authenticate the user,Negative,Medium,Passed,"• The with-bugs site is open and the user is logged out.
+• The checkout login step is displayed with one product in the cart.","Step 1: Enter the customer email and a wrong password in the login form
+   Data: Email: customer@practicesoftwaretesting.com, Password: wrongpass1
+   Expected Result: The values are accepted in the fields
+Step 2: Submit the form
+   Data: None
+   Expected Result: The login is refused, an error message is displayed and the user stays on the login step",Empty the cart.,"Step 1: The email customer@practicesoftwaretesting.com and the wrong password wrongpass1 were entered in the checkout login form, and the values were accepted in the fields.
+Step 2: After submitting the form, the login was refused and the error ""Invalid email or password"" was displayed. The user was not authenticated and stayed on the login step.",
+TQ-107,Cart & Checkout,TQ-11,AC5 – Verify an already logged-in user sees the signed-in message and can proceed,Functional,High,Passed,"• The with-bugs site is open and the user is logged in with the customer account.
+• The cart contains one in-stock product.","Step 1: Open the cart on the checkout page and click the Proceed to Checkout button
+   Data: None
+   Expected Result: The message ""You are already signed in as Jane Doe"" is displayed on the login step
+Step 2: Click the Proceed button
+   Data: None
+   Expected Result: The billing address step is displayed",Log out and empty the cart.,"Step 1: Opening the cart on the checkout page while logged in as the customer account and clicking Proceed to Checkout displayed the message ""Hello Jane Doe, you are already logged in. You can proceed to checkout."" on the login step.
+Step 2: Clicking Proceed displayed the billing address step.",
+TQ-112,Cart & Checkout,TQ-12,AC1 – Verify the billing address form displays the required fields,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The billing address step is displayed.","Step 1: Check the fields on the billing address step
+   Data: None
+   Expected Result: The fields Street, City, State, Country and Postal code are displayed
+Step 2: Check whether the fields are marked as required
+   Data: None
+   Expected Result: All five fields are marked as required",Log out of the account,"Step 1: The billing address step displayed the fields Address, City, State, Country and Postal code. The first field is labeled ""Address"" instead of ""Street"". The other four fields match AC1.
+Step 2: All five fields are marked as required.
+The full v5 site labels the first field ""Street"".
+Bug: TQ-130",TQ-130
+TQ-113,Cart & Checkout,TQ-12,AC1 – Verify the maximum lengths of the billing address fields,Boundary,Medium,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The billing address step is displayed.","Step 1: Clear the Street field and enter a 70-character street
+   Data: Street: StreetStreetStreetStreetStreetStreetStreetStreetStreetStreetStreetStre
+   Expected Result: The value is accepted with no error
+Step 2: Clear the Street field and enter a 71-character street
+   Data: Street: StreetStreetStreetStreetStreetStreetStreetStreetStreetStreetStreetStree
+   Expected Result: The value is not accepted: the field is flagged as invalid or the extra character is not allowed
+Step 3: Clear the City field and enter a 40-character city
+   Data: City: CityCityCityCityCityCityCityCityCityCity
+   Expected Result: The value is accepted with no error
+Step 4: Clear the City field and enter a 41-character city
+   Data: City: CityCityCityCityCityCityCityCityCityCityC
+   Expected Result: The value is not accepted: the field is flagged as invalid or the extra character is not allowed
+Step 5: Clear the Postal code field and enter a 10-character postal code
+   Data: Postal code: 1234567890
+   Expected Result: The value is accepted with no error
+Step 6: Clear the Postal code field and enter an 11-character postal code
+   Data: Postal code: 12345678901
+   Expected Result: The value is not accepted: the field is flagged as invalid or the extra character is not allowed",Log out of the account,"Step 1: A 70-character value in Address (labeled Street in the documentation) was accepted with no error.
+Step 2: A 71-character value in Address was accepted with no error. The field was not flagged and the extra character was allowed. A value of 300 characters was also accepted.
+Step 3: A 40-character value in City was accepted with no error.
+Step 4: A 41-character value in City turned the field red, with no message shown. The field was flagged as invalid.
+Step 5: A 10-character value in Postal code was accepted with no error.
+Step 6: An 11-character value in Postal code was accepted with no error. The field was not flagged and the extra character was allowed. A value of 30 characters was also accepted.
+The full v5 site accepts values of any length in Address and Postal code.
+Bug: TQ-131",TQ-131
+TQ-114,Cart & Checkout,TQ-12,AC2 – Verify an empty required field is highlighted and Proceed is disabled,Validation,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The billing address step is displayed with all fields filled.","Step 1: Clear the Street field
+   Data: Street: (empty)
+   Expected Result: The Street field is highlighted as invalid and the Proceed button is disabled
+Step 2: Refill Street and clear the City field
+   Data: Street: 1 Test Street, City: (empty)
+   Expected Result: The City field is highlighted as invalid and the Proceed button is disabled
+Step 3: Refill City and clear the State field
+   Data: City: Amman, State: (empty)
+   Expected Result: The State field is highlighted as invalid and the Proceed button is disabled
+Step 4: Refill State and clear the Country field
+   Data: State: Amman, Country: (empty)
+   Expected Result: The Country field is highlighted as invalid and the Proceed button is disabled
+Step 5: Refill Country and clear the Postal code field
+   Data: Country: Jordan, Postal code: (empty)
+   Expected Result: The Postal code field is highlighted as invalid and the Proceed button is disabled",Log out of the account,"Step 1: Clearing the Address field (labeled Street in the documentation) highlighted it as invalid, and the Proceed button was disabled.
+Step 2: Clearing the City field highlighted it as invalid, and the Proceed button was disabled.
+Step 3: Clearing the State field highlighted it as invalid, and the Proceed button was disabled.
+Step 4: Clearing the Country field highlighted it as invalid, and the Proceed button was disabled.
+Step 5: Clearing the Postal code field highlighted it as invalid, and the Proceed button was disabled.",TQ-132
+TQ-115,Cart & Checkout,TQ-12,AC3 – Verify clicking Proceed with all fields filled advances to the payment step,Functional,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The billing address step is displayed.","Step 1: Fill in all five address fields
+   Data: Street: 1 Test Street, City: Amman, State: Amman, Country: Jordan, Postal code: 11118
+   Expected Result: No field is flagged and the Proceed button is enabled
+Step 2: Click the Proceed button
+   Data: None
+   Expected Result: The payment step is displayed",Log out of the account,"Step 1: All five address fields were filled with valid values (Address labeled Street in the documentation: 1 Test Street, City: Amman, State: Amman, Country: Jordan, Postal code: 11118). No field was flagged and the Proceed button was enabled.
+Step 2: Clicking the Proceed button displayed the payment step.",
+TQ-116,Cart & Checkout,TQ-12,AC4 – Verify the address fields are pre-filled for a logged-in user,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account, whose address was entered at registration.
+• The cart contains one in-stock product.","Step 1: Proceed from the cart to the billing address step
+   Data: None
+   Expected Result: The billing address step is displayed
+Step 2: Check the values in the address fields
+   Data: Registered address: 1 Test Street, Amman, Amman, 11118
+   Expected Result: The fields are pre-filled with the address details of the account",Log out of the account,"Step 1: Proceeding from the cart displayed the billing address step.
+Step 2: The fields Address (labeled Street in the documentation), City, State and Country were pre-filled with the address entered at registration. The Postal code field contained the text ""missing value"" instead of 11118.
+The profile page of the account doesn’t show the postal code 11118.
+The default customer account also shows ""missing value"".
+The full v5 site pre-fills the postal code correctly.
+Bug: TQ-133",TQ-133
+TQ-117,Cart & Checkout,TQ-12,Observed – Verify clearing a pre-filled field disables Proceed,Validation,Low,Passed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The billing address step is displayed with pre-filled fields.","Step 1: Check the Proceed button with the pre-filled values
+   Data: None
+   Expected Result: The Proceed button is enabled
+Step 2: Clear the Postal code field
+   Data: Postal code: (empty)
+   Expected Result: The Postal code field is highlighted as invalid and the Proceed button is disabled
+Step 3: Refill the Postal code field
+   Data: Postal code: 11118
+   Expected Result: The field is no longer flagged and the Proceed button is enabled again",Log out of the account,"Step 1: With the pre-filled values (the Postal code replaced with 11118, since it was pre-filled with ""missing value"", TQ-1166), the Proceed button was enabled.
+Step 2: Clearing the Postal code field highlighted it as invalid, and the Proceed button was disabled.
+Step 3: Entering 11118 in the Postal code field removed the highlight, and the Proceed button was enabled again.",
+TQ-118,Cart & Checkout,TQ-13,AC1 – Verify the payment method dropdown lists all options,Functional,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Open the payment method dropdown
+   Data: None
+   Expected Result: The dropdown opens
+Step 2: Read the options in the dropdown
+   Data: None
+   Expected Result: The options Bank Transfer, Cash on Delivery, Credit Card, Buy Now Pay Later and Gift Card are displayed",Log out of the account,"Step 1: Clicking the payment method dropdown on the payment step opened the list.
+Step 2: The list showed the options Bank Transfer, Cash on Delivery, Credit Card, Buy Now Pay Later and Gift Card in this order.",
+TQ-119,Cart & Checkout,TQ-13,AC2 – Verify the Bank Transfer fields are displayed,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Bank Transfer in the payment method dropdown
+   Data: Payment method: Bank Transfer
+   Expected Result: Bank Transfer is selected
+Step 2: Check the fields shown below the dropdown
+   Data: None
+   Expected Result: The fields Bank name, Account name and Account number are displayed and marked as required",Log out of the account,"Step 1: Selecting Bank Transfer in the payment method dropdown selected the method.
+Step 2: Only two fields were displayed: Account name and Account number. The Bank name field is not displayed.
+With the two visible fields filled, clicking confirm placed the order.
+The full v5 site displays Bank name, Account name and Account number.
+Bug: TQ-134",TQ-134
+TQ-120,Cart & Checkout,TQ-13,AC2 – Verify the Bank Transfer field validation,Validation,Medium,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed with Bank Transfer selected.","Step 1: Enter valid values in the three fields
+   Data: Bank name: Test Bank, Account name: John Tester, Account number: 123456789
+   Expected Result: No field is flagged
+Step 2: Enter a bank name with digits
+   Data: Bank name: Bank123
+   Expected Result: The Bank name field is flagged as invalid, since only letters and spaces are allowed
+Step 3: Enter an account name with a character that is not allowed
+   Data: Account name: John@Tester
+   Expected Result: The Account name field is flagged as invalid, since only letters, digits, spaces, periods, apostrophes and hyphens are allowed
+Step 4: Enter an account name that uses the allowed special characters
+   Data: Account name: John O'Neil-Smith Jr.
+   Expected Result: The Account name field is accepted with no error
+Step 5: Enter an account number with letters
+   Data: Account number: 12AB34
+   Expected Result: The Account number field is flagged as invalid, since only digits are allowed
+Step 6: Clear each field, one at a time
+   Data: Bank name: (empty), then Account name: (empty), then Account number: (empty)
+   Expected Result: Each empty field is flagged as required",Log out of the account,"Steps 1 and 2: The Bank name field is not displayed, so only Account name and Account number could be filled in (TQ-134). With valid values in those two fields (John Tester and 123456789), no field was flagged.
+Step 3: Not executed, since the Bank name field does not exist.
+Step 4: An account name with a character that is not allowed (John@Tester) was accepted with no error.
+Step 5: The account name John O'Neil-Smith Jr. was accepted with no error.
+Step 6: An account number with letters (12AB34) was accepted with no error.
+Step 7: Clearing the Account name and Account number fields one at a time flagged each empty field as required.
+Extra check: with only the two visible fields filled, clicking confirm placed the order and displayed a payment success message. No bank name was entered at any point.
+Bug: TQ-135","TQ-134, TQ-135"
+TQ-121,Cart & Checkout,TQ-13,AC3 – Verify the Credit Card fields are displayed,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Credit Card in the payment method dropdown
+   Data: Payment method: Credit Card
+   Expected Result: Credit Card is selected
+Step 2: Check the fields shown below the dropdown
+   Data: None
+   Expected Result: The fields Card number, Expiration date, CVV and Card holder name are displayed, with the expected formats (XXXX-XXXX-XXXX-XXXX and MM/YYYY)",Log out of the account,"Step 1: Selecting Credit Card in the payment method dropdown selected the method.
+Step 2: The fields displayed below the dropdown are Account name and Account number. The fields Card number, Expiration date, CVV and Card holder name are not displayed. The same two fields are displayed for every payment method.
+The full v5 site displays the Credit Card fields for Credit Card.
+Bug: TQ-136",TQ-136
+TQ-122,Cart & Checkout,TQ-13,AC3 – Verify the Credit Card field validation,Validation,High,Blocked,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed with Credit Card selected.","Step 1: Enter valid values in the four fields
+   Data: Card number: 1111-2222-3333-4444, Expiration date: 12/2030, CVV: 123, Card holder name: John Tester
+   Expected Result: No field is flagged
+Step 2: Enter a card number without dashes
+   Data: Card number: 1111222233334444
+   Expected Result: The Card number field is flagged as invalid, since the format is XXXX-XXXX-XXXX-XXXX
+Step 3: Enter an incomplete card number
+   Data: Card number: 1111-2222-3333
+   Expected Result: The Card number field is flagged as invalid
+Step 4: Enter a CVV with 2 digits
+   Data: CVV: 12
+   Expected Result: The CVV field is flagged as invalid
+Step 5: Enter a CVV with 3 digits
+   Data: CVV: 123
+   Expected Result: The CVV field is accepted with no error
+Step 6: Enter a CVV with 4 digits
+   Data: CVV: 1234
+   Expected Result: The CVV field is accepted with no error
+Step 7: Enter a CVV with 5 digits
+   Data: CVV: 12345
+   Expected Result: The CVV field is flagged as invalid
+Step 8: Enter a card holder name with digits
+   Data: Card holder name: John123
+   Expected Result: The Card holder name field is flagged as invalid, since only letters and spaces are allowed",Log out of the account,"Not executed. The pre-condition (the Credit Card fields are displayed) could not be met. Selecting Credit Card displays the fields Account name and Account number, and the fields Card number, Expiration date, CVV and Card holder name are not displayed (TQ-136).
+Steps 1 to 8: Not executed.
+Blocked by: TQ-136 (payment fields do not change with the selected payment method)",TQ-136
+TQ-123,Cart & Checkout,TQ-13,AC4 – Verify a past expiration date shows the error message,Negative,High,Blocked,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed with Credit Card selected.","Step 1: Enter a past expiration date
+   Data: Expiration date: 01/2020
+   Expected Result: The error ""Expiration date must be in the future."" is displayed
+Step 2: Enter a future expiration date
+   Data: Expiration date: 12/2030
+   Expected Result: The error is no longer displayed",Log out of the account,"Not executed. The Expiration date field is not displayed when Credit Card is selected (TQ-136), so a past date could not be entered.
+Steps 1 and 2: Not executed.
+Blocked by: TQ-136 (payment fields do not change with the selected payment method)",TQ-136
+TQ-124,Cart & Checkout,TQ-13,AC5 – Verify Buy Now Pay Later shows the monthly installments options,Functional,Medium,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Buy Now Pay Later in the payment method dropdown
+   Data: Payment method: Buy Now Pay Later
+   Expected Result: A Monthly installments dropdown is displayed
+Step 2: Open the Monthly installments dropdown
+   Data: None
+   Expected Result: The options 3, 6, 9 and 12 are displayed",Log out of the account,"Step 1: Selecting Buy Now Pay Later selected the method. The Monthly installments dropdown is not displayed. The fields displayed are Account name and Account number. Expected: a Monthly installments dropdown.
+Step 2: Not executed, since the dropdown is not displayed.
+The full v5 site displays the Monthly installments dropdown with the options 3, 6, 9 and 12.
+Bug: TQ-136",TQ-136
+TQ-125,Cart & Checkout,TQ-13,AC6 – Verify the Gift Card fields are displayed and validated,Validation,Medium,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Gift Card in the payment method dropdown
+   Data: Payment method: Gift Card
+   Expected Result: The fields Gift card number and Validation code are displayed and marked as required
+Step 2: Enter valid alphanumeric values
+   Data: Gift card number: GIFT1234, Validation code: CODE5678
+   Expected Result: No field is flagged
+Step 3: Enter values with characters that are not alphanumeric
+   Data: Gift card number: GIFT-12#, Validation code: CODE 56!
+   Expected Result: Both fields are flagged as invalid
+Step 4: Clear each field, one at a time
+   Data: Gift card number: (empty), then Validation code: (empty)
+   Expected Result: Each empty field is flagged as required",Log out of the account,"Step 1: Selecting Gift Card selected the method. The fields Gift card number and Validation code are not displayed. The fields displayed are Account name and Account number. Expected: Gift card number and Validation code, marked as required.
+Steps 2 to 4: Not executed, since the Gift Card fields are not displayed.
+The full v5 site displays the Gift card number and Validation code fields.
+Bug: TQ-136",TQ-136
+TQ-126,Cart & Checkout,TQ-13,AC7 – Verify Cash on Delivery requires no additional fields,Functional,Medium,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Cash on Delivery in the payment method dropdown
+   Data: Payment method: Cash on Delivery
+   Expected Result: Cash on Delivery is selected and no additional fields are displayed
+Step 2: Check the confirm button
+   Data: None
+   Expected Result: The confirm button is enabled without any further input",Log out of the account,"Step 1: Selecting Cash on Delivery selected the method. The fields Account name and Account number are displayed. Expected: no additional fields.
+Step 2: The confirm button was disabled with the two fields empty. If disabled: the order cannot be confirmed without filling in fields that Cash on Delivery should not need.
+The full v5 site displays no additional fields for Cash on Delivery.
+Bug: TQ-136",TQ-136
+TQ-127,Cart & Checkout,TQ-13,AC8 – Verify switching the payment method resets the form,Functional,Medium,Blocked,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Credit Card and fill in the fields
+   Data: Card number: 1111-2222-3333-4444, Expiration date: 12/2030, CVV: 123, Card holder name: John Tester
+   Expected Result: The values are accepted in the fields
+Step 2: Switch the payment method to Bank Transfer
+   Data: Payment method: Bank Transfer
+   Expected Result: The form resets and shows the Bank Name, Account name and Account number fields, all empty
+Step 3: Switch back to Credit Card
+   Data: Payment method: Credit Card
+   Expected Result: The Credit Card fields are displayed again and are empty",Log out of the account,"Not executed. Step 1 requires the Credit Card fields to be displayed and filled in, but selecting Credit Card displays only Account name and Account number (TQ-136).
+Steps 1 to 3: Not executed.
+Extra check: switching between methods with values typed into Account name and Account number kept the values.
+Blocked by: TQ-136 (payment fields do not change with the selected payment method)",
+TQ-128,Cart & Checkout,TQ-13,AC9 – Verify a successful order with Cash on Delivery,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.
+• The inbox of the registered address can be accessed.","Step 1: Select Cash on Delivery in the payment method dropdown
+   Data: Payment method: Cash on Delivery
+   Expected Result: Cash on Delivery is selected
+Step 2: Click the confirm button
+   Data: None
+   Expected Result: The payment is validated, the order is placed and a confirmation with an invoice number is displayed
+Step 3: Open the cart
+   Data: None
+   Expected Result: The cart is empty
+Step 4: Check the inbox of the registered address, including the spam folder
+   Data: Email: yourname+reg27@gmail.com
+   Expected Result: A checkout confirmation email is received",An order exists for the registered account. Log out of the account,"Step 1: Selecting Cash on Delivery selected the method. The fields Account name and Account number are displayed (TQ-136).
+Step 2: The confirm button was enabled only after Account name and Account number were filled in (John Tester and 123456789). Clicking it displayed the success message ""Payment was successful"". No invoice number was displayed.
+Step 3: Opening the cart showed it still contains the product.
+Step 4: No confirmation email arrived at basel+reg27@gmail.com after 10 minutes. Inbox, Spam, Promotions and All Mail were checked. Email delivery could not be verified on the hosted sites.
+The invoices page of the account does not list the order.
+The full v5 site behaves the same way: no invoice number is displayed and the order is not listed on the invoices page.
+Bug: TQ-136 (payment fields), TQ-137 (invoice number not displayed)",TQ-137
+TQ-129,Cart & Checkout,TQ-13,AC9 – Verify a successful order with a credit card,Functional,High,Blocked,"• The with-bugs site is open.
+• The user is logged in with the registered account.
+• The cart contains one in-stock product.
+• The payment step is displayed.","Step 1: Select Credit Card and fill in valid details
+   Data: Card number: 1111-2222-3333-4444, Expiration date: 12/2030, CVV: 123, Card holder name: John Tester
+   Expected Result: No field is flagged and the confirm button is enabled
+Step 2: Click the confirm button
+   Data: None
+   Expected Result: The payment is validated, the order is placed and a confirmation with an invoice number is displayed
+Step 3: Open the cart
+   Data: None
+   Expected Result: The cart is empty",An order exists for the registered account. Log out of the account,"Not executed. The pre-condition could not be met, because the Credit Card fields are not displayed (TQ-136), so valid card details could not be entered.
+Steps 1 to 3: Not executed.
+Blocked by: TQ-136 (payment fields do not change with the selected payment method)",TQ-136
+TQ-138,Customer Account,TQ-14,AC1 – Verify the profile page displays the current profile information,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the profile account.","Step 1: Open the account menu and click My profile
+   Data: None
+   Expected Result: The profile page is displayed
+Step 2: Check the values shown in the profile fields
+   Data: Registered values: Jane Doe is not used here, John Tester, 0791234567, 1 Test Street, 11118, Amman, Amman, Jordan
+   Expected Result: The profile information of the account is displayed and matches the values entered at registration",Log out of the account,"Step 1: Opening the account menu and clicking My profile displayed the profile page.
+Step 2: The profile fields showed [Phone: 0791234567, Street: 1 Test Street, Postal code: 11118, State: Amman, Country: Jordan correctly. The First name field showed ""Tester"" and the Last name field showed ""John"", so the two values are swapped. The City field showed ""City not found"" instead of ""Amman"".
+The full v5 site displays the names and the city correctly for a new account.
+Bug: TQ-153 (names swapped), TQ-154 (city shows ""City not found"")","TQ-153, TQ-154"
+TQ-139,Customer Account,TQ-14,AC2 – Verify the profile fields can be edited,Functional,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile page is displayed.","Step 1: Clear the First name field and enter a new value
+   Data: First name: Jane
+   Expected Result: The new value is accepted in the field
+Step 2: Clear the Last name field and enter a new value
+   Data: Last name: Tester
+   Expected Result: The new value is accepted in the field
+Step 3: Clear the Phone field and enter a new value
+   Data: Phone: 0797654321
+   Expected Result: The new value is accepted in the field
+Step 4: Clear the Street field and enter a new value
+   Data: Street: 2 Test Avenue
+   Expected Result: The new value is accepted in the field
+Step 5: Clear the Postal code field and enter a new value
+   Data: Postal code: 22222
+   Expected Result: The new value is accepted in the field
+Step 6: Clear the City field and enter a new value
+   Data: City: Irbid
+   Expected Result: The new value is accepted in the field
+Step 7: Clear the State field and enter a new value
+   Data: State: Irbid
+   Expected Result: The new value is accepted in the field
+Step 8: Clear the Country field and enter a new value
+   Data: Country: Jordan
+   Expected Result: The new value is accepted in the field",Log out of the account without saving,"Steps 1 to 8: Each field (First name, Last name, Phone, Street (labeled Address), Postal code, City, State and Country) was cleared and accepted the new value entered: Jane, Tester, 0797654321, 2 Test Avenue, 22222, Irbid, Irbid and Jordan. No field was flagged. Country is a free-text field.",
+TQ-140,Customer Account,TQ-14,AC2 – Verify required fields cannot be left empty,Validation,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile page is displayed.","Step 1: Clear the First name field and click the update button
+   Data: First name: (empty)
+   Expected Result: The profile is not saved and the First name field is flagged as required
+Step 2: Refill First name, clear the Last name field and click the update button
+   Data: Last name: (empty)
+   Expected Result: The profile is not saved and the Last name field is flagged as required
+Step 3: Refill Last name, clear the Phone field and click the update button
+   Data: Phone: (empty)
+   Expected Result: The profile is not saved and the Phone field is flagged as required
+Step 4: Refill Phone, clear the Street field and click the update button
+   Data: Street: (empty)
+   Expected Result: The profile is not saved and the Street field is flagged as required
+Step 5: Refill Street, clear the Postal code field and click the update button
+   Data: Postal code: (empty)
+   Expected Result: The profile is not saved and the Postal code field is flagged as required
+Step 6: Refill Postal code, clear the City field and click the update button
+   Data: City: (empty)
+   Expected Result: The profile is not saved and the City field is flagged as required
+Step 7: Refill City, clear the State field and click the update button
+   Data: State: (empty)
+   Expected Result: The profile is not saved and the State field is flagged as required
+Step 8: Refill State, clear the Country field and click the update button
+   Data: Country: (empty)
+   Expected Result: The profile is not saved and the Country field is flagged as required",Log out of the account,"Steps 1 to 8: Clearing each required field, one at a time, and clicking the update button did not flag the empty field. The error ""Resource not found"" was displayed each time. The profile was not saved.
+The same error appeared when all fields were filled with valid values.
+The full v5 site flags the empty required field and saves valid updates.
+Bug: TQ-155",TQ-155
+TQ-141,Customer Account,TQ-14,AC3 – Verify the email field is read-only,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile page is displayed.","Step 1: Check the email field
+   Data: None
+   Expected Result: The email address of the account is displayed and the field is not editable
+Step 2: Click the email field and try to type a character
+   Data: Typed text: x
+   Expected Result: The character is not entered and the email address does not change",Log out of the account,"Step 1: The profile page displays the email address of the account basel+reg27@gmail.com in the email field. The field looks like a normal editable field and is not greyed out.
+Step 2: Clicking the email field and typing ""x"" entered the character, so the email address changed to ""basel+reg27@gmail.comx"". Expected: the character is not entered and the email address does not change. The whole value could also be deleted.
+The change was not saved: the page was reloaded, and the original email was displayed again.
+The full v5 site shows the email field as read-only and does not accept typing.
+Bug: TQ-156",TQ-156
+TQ-142,Customer Account,TQ-14,AC4 – Verify a successful update shows a message that fades out after 5 seconds,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile page is displayed.","Step 1: Enter new valid values in the profile fields
+   Data: First name: Jane, Last name: Tester, Phone: 0797654321, Street: 2 Test Avenue, Postal code: 22222, City: Irbid, State: Irbid, Country: Jordan
+   Expected Result: The values are accepted and no field is flagged
+Step 2: Click the update button
+   Data: None
+   Expected Result: A success message is displayed
+Step 3: Watch the message for 5 seconds
+   Data: None
+   Expected Result: The message fades out after 5 seconds",The profile of the account holds the new values. Log out of the account,"Step 1: New valid values were entered in the profile fields (First name: Jane, Last name: Tester, Phone: 0797654321, Street: 2 Test Avenue, Postal code: 22222, City: Irbid, State: Irbid, Country: Jordan). The values were accepted and no field was flagged.
+Step 2: Clicking the update button displayed the error ""Resource not found"" instead of a success message. The profile was not saved.
+Step 3: Not executed, since no success message was displayed.
+The full v5 site displays a success message for the same update.
+Bug: TQ-155",TQ-155
+TQ-143,Customer Account,TQ-14,Observed – Verify the updated values are saved after logging out and in,Functional,Medium,Blocked,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile was updated with new values in the previous case.","Step 1: Log out of the account
+   Data: None
+   Expected Result: The user is logged out
+Step 2: Log in with the profile account
+   Data: Email: yourname+reg27@gmail.com, Password: Test@123456
+   Expected Result: The user is logged in
+Step 3: Open the profile page and check the values
+   Data: Expected values: Jane, Tester, 0797654321, 2 Test Avenue, 22222, Irbid, Irbid, Jordan
+   Expected Result: The profile fields show the updated values",Log out of the account,"Not executed. The pre-condition (the profile was updated with new values) could not be met, because clicking the update button on the profile page displays the error ""Resource not found"" and nothing is saved (TQ-155).
+Steps 1 to 3: Not executed.
+Blocked by: TQ-155 (updating the profile fails with ""Resource not found"")",TQ-155
+TQ-144,Customer Account,TQ-14,Observed – Verify the Phone and Postal code fields reject letters,Validation,Low,Blocked,"• The with-bugs site is open.
+• The user is logged in with the profile account.
+• The profile page is displayed.","Step 1: Enter letters in the Phone field and click the update button
+   Data: Phone: 07912abc
+   Expected Result: The profile is not saved and the Phone field is flagged as invalid
+Step 2: Enter letters in the Postal code field and click the update button
+   Data: Postal code: ABC12
+   Expected Result: The profile is not saved and the Postal code field is flagged as invalid",Log out of the account,"Not executed. Every click on the update button displays the error ""Resource not found"" whatever the field values (TQ-155), so the validation of letters in the Phone and Postal code fields could not be observed.
+Steps 1 and 2: Not executed.
+Blocked by: TQ-155 (updating the profile fails with ""Resource not found"")",TQ-155
+TQ-145,Customer Account,TQ-15,AC1 – Verify the change password form displays the required fields,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Look for the change password section on the profile page
+   Data: None
+   Expected Result: A change password section is displayed
+Step 2: Check the fields in the section
+   Data: None
+   Expected Result: The fields Current password, New password and Confirm new password are displayed and marked as required",Log out of the account,"Step 1: The profile page displays a change password section.
+Step 2: The fields Current password, New password and Confirm new password are displayed. None of them is marked as required [no asterisk and no red border]. Clicking the change password button with all three fields empty is not blocked, and the error ""Your current password does not matches with the password."" is displayed.
+With only the new password and the confirmation filled, the same error was displayed.
+The full v5 site shows the same behavior.
+Bug: TQ-157",TQ-157
+TQ-146,Customer Account,TQ-15,AC2 – Verify the password strength indicator shows the five levels,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Enter a password in the New password field
+   Data: New password: abc
+   Expected Result: A strength indicator is displayed with the level Weak and a bar at 20%
+Step 2: Enter a stronger password
+   Data: New password: abcdefg1
+   Expected Result: The indicator shows Moderate and a bar at 40%
+Step 3: Enter a stronger password
+   Data: New password: Abcdefg1
+   Expected Result: The indicator shows Strong and a bar at 60%
+Step 4: Enter a stronger password
+   Data: New password: Abcdefg1!
+   Expected Result: The indicator shows Very Strong and a bar at 80%
+Step 5: Enter a stronger password
+   Data: New password: Test@1234567890
+   Expected Result: The indicator shows Excellent and a bar at 100%",Log out of the account,"Step 1: Typing abc in the New password field did not display a strength indicator. Expected: Weak, 20%.
+Steps 2 to 5: Not executed. No indicator is displayed for any of the passwords (abcdefg1, Abcdefg1, Abcdefg1!, Test@1234567890), on focus or while typing.
+The full v5 site displays the strength indicator with the five levels.
+Bug: TQ-158",TQ-158
+TQ-147,Customer Account,TQ-15,AC3 – Verify an error is displayed when the passwords do not match,Negative,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Fill in the change password form with a confirmation that is different from the new password
+   Data: Current password: Test@123456, New password: NewPass@12345, Confirm new password: NewPass@54321
+   Expected Result: The values are accepted in the fields
+Step 2: Click the change password button
+   Data: None
+   Expected Result: The error ""The new password field confirmation does not match."" is displayed and the password is not changed",Log out of the account,"Step 1: The current password, a new password and a different confirmation (Test@123456, NewPass@12345 and NewPass@54321) were accepted in the fields.
+Step 2: Clicking the change password button displayed the error ""The new password field confirmation does not match."" The password was not changed.",
+TQ-148,Customer Account,TQ-15,AC4 – Verify an error is displayed when the current password is incorrect,Negative,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Fill in the change password form with a wrong current password
+   Data: Current password: wrongpass1, New password: NewPass@12345, Confirm new password: NewPass@12345
+   Expected Result: The values are accepted in the fields
+Step 2: Click the change password button
+   Data: None
+   Expected Result: The error ""Your current password does not matches with the password."" is displayed and the password is not changed",Log out of the account,"Step 1: The wrong current password wrongpass1, the new password NewPass@12345 and the same confirmation were accepted in the fields.
+Step 2: Clicking the change password button displayed the error ""Your current password does not matches with the password."" The password was not changed.",
+TQ-149,Customer Account,TQ-15,AC5 – Verify an error is displayed when the new password equals the current one,Negative,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Fill in the change password form with a new password identical to the current one
+   Data: Current password: Test@123456, New password: Test@123456, Confirm new password: Test@123456
+   Expected Result: The values are accepted in the fields
+Step 2: Click the change password button
+   Data: None
+   Expected Result: The error ""New Password cannot be same as your current password."" is displayed and the password is not changed",Log out of the account,"Step 1: The current password, a new password identical to it and the same confirmation (Test@123456 in all three fields) were accepted in the fields.
+Step 2: Clicking the change password button displayed the error ""New Password cannot be same as your current password."" The password was not changed.",
+TQ-150,Customer Account,TQ-15,AC6 – Verify a successful password change shows a message and logs the user out after 5 seconds,Functional,High,Passed,"• The with-bugs site is open.
+• The user is logged in with the change password account.
+• The profile page is displayed.","Step 1: Fill in the change password form with valid values
+   Data: Current password: Test@123456, New password: NewPass@12345, Confirm new password: NewPass@12345
+   Expected Result: The values are accepted in the fields
+Step 2: Click the change password button
+   Data: None
+   Expected Result: A success message is displayed
+Step 3: Wait 5 seconds and watch the page
+   Data: None
+   Expected Result: The user is logged out after 5 seconds",The password of the change password account is NewPass@12345,"Step 1: The current password Test@123456, the new password NewPass@12345 and the same confirmation were accepted in the fields.
+Step 2: Clicking the change password button displayed the success message ""Your password is successfully updated!"".
+Step 3: About 5 seconds later the user was logged out.
+Observation: after this change, neither the new nor the old password could be used to log in (TQ-159).",TQ-159
+TQ-151,Customer Account,TQ-15,Observed – Verify the new password works and the old password no longer does,Functional,High,Failed,"• The with-bugs site is open.
+• The user is logged out.
+• The password of the change password account was changed to NewPass@12345.","Step 1: Log in with the old password
+   Data: Email: yourname+changepw@gmail.com, Password: Test@123456
+   Expected Result: The login is refused with the error ""Invalid email or password"" and the user is not logged in
+Step 2: Log in with the new password
+   Data: Email: yourname+changepw@gmail.com, Password: NewPass@12345
+   Expected Result: The user is logged in and redirected to the account page",Log out of the account,"Step 1: Logging in with the old password Test@123456 displayed the error ""Invalid email or password"" and the user was not logged in. This matches the expected result.
+Step 2: Logging in with the new password NewPass@12345 displayed the error ""Invalid email or password"" and the user was not logged in. Expected: the user is logged in and redirected to the account page.
+Neither password could be used after the change.
+The full v5 site accepts the new password after the change.
+Bug: TQ-159",TQ-159
+TQ-152,Customer Account,TQ-15,Observed – Verify a new password below the minimum length is rejected,Boundary,Medium,Passed,"• The with-bugs site is open.
+• The user is logged in with the change password account, using the password NewPass@12345.
+• The profile page is displayed.","Step 1: Fill in the change password form with a short new password
+   Data: Current password: NewPass@12345, New password: abc, Confirm new password: abc
+   Expected Result: The values are accepted in the fields
+Step 2: Click the change password button
+   Data: None
+   Expected Result: The password is not changed and an error about the password requirements is displayed",Log out of the account,"Step 1: The current password NewPass@12345, the short password abc and the same confirmation were accepted in the fields.
+Step 2: Clicking the change password button displayed the error ""The new password field must be at least 8 characters.”. The password was not changed.",
